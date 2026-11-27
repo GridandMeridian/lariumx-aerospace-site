@@ -1,0 +1,1332 @@
+```html
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>LariumX Aerospace Inc. | Design. Engineer. Elevate.</title>
+<!-- Load Tailwind CSS & Inter Font -->
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<script>
+tailwind.config = {
+darkMode: 'class',
+theme: {
+extend: {
+fontFamily: {
+sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+mono: ['JetBrains Mono', 'monospace'],
+},
+colors: {
+obsidian: '#06070a',
+charcoal: '#0d0f14',
+slatepanel: '#131720',
+silver: '#d6dce5',
+muted: '#8d96a5',
+cyanpulse: '#38bdf8',
+},
+letterSpacing: {
+aerospace: '0.22em',
+}
+}
+}
+};
+</script>
+<style>
+/* Custom aerospace visual polish, starfield grid & orbital lines /
+:root {
+--bg-obsidian: #06070a;
+--bg-charcoal: #0d0f14;
+--accent-cyan: #38bdf8;
+--accent-silver: #d6dce5;
+}
+body {
+background-color: var(--bg-obsidian);
+color: #f3f5f8;
+font-family: 'Inter', system-ui, sans-serif;
+overflow-x: hidden;
+}
+.aero-grid {
+background-image:
+linear-gradient(to right, rgba(214, 220, 229, 0.04) 1px, transparent 1px),
+linear-gradient(to bottom, rgba(214, 220, 229, 0.04) 1px, transparent 1px);
+background-size: 64px 64px;
+}
+.metallic-title {
+background: linear-gradient(180deg, #ffffff 0%, #cfd6e0 55%, #8892a2 100%);
+-webkit-background-clip: text;
+-webkit-text-fill-color: transparent;
+}
+.glass-panel {
+background: rgba(16, 20, 29, 0.78);
+backdrop-filter: blur(14px);
+-webkit-backdrop-filter: blur(14px);
+border: 1px solid rgba(214, 220, 229, 0.12);
+}
+.orbital-canvas-wrap {
+position: relative;
+width: 100%;
+min-height: 430px;
+border-radius: 1rem;
+overflow: hidden;
+background: radial-gradient(circle at 50% 45%, rgba(56, 189, 248, 0.08) 0%, rgba(10, 13, 19, 0.96) 72%);
+border: 1px solid rgba(214, 220, 229, 0.14);
+}
+#solarCanvas {
+width: 100%;
+height: 430px;
+display: block;
+cursor: crosshair;
+touch-action: none;
+}
+/* Custom scrollbar for code & preview areas /
+::-webkit-scrollbar {
+width: 8px;
+height: 8px;
+}
+::-webkit-scrollbar-track {
+background: #0a0c10;
+}
+::-webkit-scrollbar-thumb {
+background: #222938;
+border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+background: #333e54;
+}
+</style>
+</head>
+<body class="bg-obsidian text-slate-100 antialiased selection:bg-cyan-400/20 selection:text-cyan-200">
+<!-- Top Navigation Bar -->
+<header class="fixed top-0 inset-x-0 z-50 glass-panel border-b border-white/10">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+<!-- Brand Identity -->
+<a href="#top" class="flex items-center gap-3 group shrink-0">
+<!-- Faithful Swept-Wing Delta Chevron Mark (12515_2.png & 8049_2.png) -->
+<svg class="w-11 h-7 text-white transition-transform duration-300 group-hover:scale-105" viewBox="0 0 140 68" fill="none" aria-hidden="true">
+<defs>
+<linearGradient id="navChevronGrad" x1="16" y1="58" x2="128" y2="8" gradientUnits="userSpaceOnUse">
+<stop offset="0%" stop-color="#9aa4b4" />
+<stop offset="52%" stop-color="#f8fafc" />
+<stop offset="100%" stop-color="#ffffff" />
+</linearGradient>
+</defs>
+<!-- Upper swept-right delta blade with curved inner scoop -->
+<path d="M16 52 L126 7 L64 41 C54 46.5 44 51 32 54 L64 34 C50 40 33 47 16 52 Z" fill="url(#navChevronGrad)" />
+<!-- Lower angled delta tail fin -->
+<path d="M36 55 C52 49 66 41 78 30 L72 56 C61 52 49 52 36 55 Z" fill="#cbd5e1" />
+</svg>
+<div class="leading-tight">
+<span class="block text-sm font-semibold tracking-[0.26em] text-white">LARIUMX</span>
+<span class="block text-[8px] tracking-[0.24em] text-slate-300 uppercase">Aerospace Innovation</span>
+</div>
+</a>
+<!-- Desktop Nav Links -->
+<nav class="hidden md:flex items-center gap-7 text-xs font-medium uppercase tracking-[0.18em] text-slate-300">
+<a href="#aurora-i" class="hover:text-cyan-400 transition-colors">Aurora-I</a>
+<a href="#orbital-system" class="hover:text-cyan-400 transition-colors">Orbital Map</a>
+<a href="#showcase-hub" class="hover:text-cyan-400 transition-colors">Mission &amp; Code Hub</a>
+<a href="#indigenous-aerospace" class="hover:text-cyan-400 transition-colors">Fort McMurray</a>
+</nav>
+<!-- Action & Mobile Menu Button -->
+<div class="flex items-center gap-2.5">
+<a href="#showcase-hub" class="hidden sm:inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-medium uppercase tracking-[0.15em] bg-white text-obsidian hover:bg-cyan-300 transition-colors">
+Post Update
+</a>
+<button id="mobileMenuBtn" type="button" aria-label="Toggle Navigation" class="md:hidden p-2.5 rounded-lg border border-white/15 text-slate-200 hover:bg-white/5">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+<path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+</svg>
+</button>
+</div>
+</div>
+<!-- Mobile Drawer Menu -->
+<div id="mobileMenu" class="hidden md:hidden border-t border-white/10 bg-charcoal/95 px-4 py-4 space-y-2 text-xs uppercase tracking-[0.16em]">
+<a href="#aurora-i" class="block py-2.5 px-3 rounded-lg hover:bg-white/5 text-slate-200">Aurora-I</a>
+<a href="#orbital-system" class="block py-2.5 px-3 rounded-lg hover:bg-white/5 text-slate-200">Solar &amp; Orbital Outline</a>
+<a href="#showcase-hub" class="block py-2.5 px-3 rounded-lg hover:bg-white/5 text-cyan-400">Mission, Video &amp; Code Hub</a>
+<a href="#indigenous-aerospace" class="block py-2.5 px-3 rounded-lg hover:bg-white/5 text-slate-200">Indigenous Aerospace • AB</a>
+</div>
+</header>
+<main id="top" class="pt-16">
+<!-- HERO SECTION: Full-Bleed SpaceX-Inspired Obsidian Band -->
+<section class="relative min-h-[88vh] flex items-center justify-center aero-grid overflow-hidden border-b border-white/10">
+<!-- Subtle Solar System Orbit Outline Backdrop SVG -->
+<svg class="pointer-events-none absolute inset-0 w-full h-full opacity-25" viewBox="0 0 1440 900" fill="none" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<circle cx="720" cy="450" r="150" stroke="#38bdf8" stroke-width="0.8" stroke-dasharray="4 6" />
+<ellipse cx="720" cy="450" rx="340" ry="150" transform="rotate(-12 720 450)" stroke="#d6dce5" stroke-width="0.9" />
+<ellipse cx="720" cy="450" rx="540" ry="240" transform="rotate(-12 720 450)" stroke="#d6dce5" stroke-width="0.7" />
+<ellipse cx="720" cy="450" rx="760" ry="340" transform="rotate(-12 720 450)" stroke="#38bdf8" stroke-width="0.6" stroke-dasharray="8 8" />
+<circle cx="1052" cy="396" r="5" fill="#38bdf8" />
+<circle cx="240" cy="540" r="4" fill="#d6dce5" />
+</svg>
+<!-- Radial Vignette -->
+<div class="pointer-events-none absolute inset-0 bg-gradient-to-b from-obsidian/50 via-transparent to-obsidian"></div>
+<div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-20 text-center">
+<div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-cyan-400/30 bg-cyan-400/10 text-cyan-300 text-[11px] font-mono uppercase tracking-[0.2em] mb-6">
+<span>Fort McMurray, Alberta</span>
+<span class="text-white/30">•</span>
+<span>Indigenous-Owned Aerospace</span>
+</div>
+<!-- Faithful Full Brand Lockup Matching 12515_2.png & 8049_2.png -->
+<div class="flex flex-col items-center justify-center">
+<svg class="w-48 sm:w-64 md:w-72 h-20 sm:h-24 mb-2 drop-shadow-[0_8px_28px_rgba(255,255,255,0.14)]" viewBox="0 0 320 120" fill="none" aria-hidden="true">
+<defs>
+<linearGradient id="heroMetallicGrad" x1="85" y1="74" x2="232" y2="12" gradientUnits="userSpaceOnUse">
+<stop offset="0%" stop-color="#8f99a8" />
+<stop offset="48%" stop-color="#f1f5f9" />
+<stop offset="100%" stop-color="#ffffff" />
+</linearGradient>
+<linearGradient id="heroLowerBladeGrad" x1="112" y1="78" x2="176" y2="44" gradientUnits="userSpaceOnUse">
+<stop offset="0%" stop-color="#94a3b8" />
+<stop offset="65%" stop-color="#e2e8f0" />
+<stop offset="100%" stop-color="#f8fafc" />
+</linearGradient>
+</defs>
+<!-- Swept-right aerodynamic delta chevron with curved inner scoop -->
+<path d="M84 68 L230 10 L146 54 C132 61 118 67 104 71 L147 45 C126 54 105 62 84 68 Z" fill="url(#heroMetallicGrad)" />
+<!-- Lower swept delta fin -->
+<path d="M110 72 C132 64 150 53 166 39 L158 73 C143 68 127 68 110 72 Z" fill="url(#heroLowerBladeGrad)" />
+</svg>
+<!-- Geometric Wide-Spaced LARIUMX Wordmark (Open-Apex A & Swept X) -->
+<svg class="w-full max-w-2xl h-12 sm:h-16" viewBox="0 0 680 76" fill="none" aria-label="LARIUMX">
+<defs>
+<linearGradient id="wordmarkMetal" x1="0" y1="10" x2="680" y2="66" gradientUnits="userSpaceOnUse">
+<stop offset="0%" stop-color="#cbd5e1" />
+<stop offset="50%" stop-color="#ffffff" />
+<stop offset="100%" stop-color="#cbd5e1" />
+</linearGradient>
+</defs>
+<!-- L -->
+<path d="M22 16 H30 V56 H64 V63 H22 Z" fill="url(#wordmarkMetal)" />
+<!-- A (geometric open-apex with crossbar) -->
+<path d="M118 16 H125 L154 63 H145 L138 51 H105 L98 63 H89 Z M109 44 H134 L121.5 23 Z" fill="url(#wordmarkMetal)" />
+<!-- R -->
+<path d="M180 16 H214 C225 16 232 22 232 31 C232 38 227 43 219 45 L234 63 H224 L210 46 H188 V63 H180 Z M188 23 V39 H213 C220 39 224 36 224 31 C224 26 220 23 213 23 Z" fill="url(#wordmarkMetal)" />
+<!-- I -->
+<path d="M266 16 H274 V63 H266 Z" fill="url(#wordmarkMetal)" />
+<!-- U -->
+<path d="M308 16 H316 V45 C316 53 322 57 332 57 C342 57 348 53 348 45 V16 H356 V45 C356 58 347 64 332 64 C317 64 308 58 308 45 Z" fill="url(#wordmarkMetal)" />
+<!-- M -->
+<path d="M392 16 H401 L423 45 L445 16 H454 V63 H446 V29 L425 56 H421 L400 29 V63 H392 Z" fill="url(#wordmarkMetal)" />
+<!-- X (swept angular aerospace X) -->
+<path d="M492 16 H502 L522 35 L542 16 H552 L527 40 L554 63 H543 L522 45 L501 63 H490 L517 40 Z" fill="url(#wordmarkMetal)" />
+</svg>
+<!-- Tracked AEROSPACE INNOVATION Subtitle -->
+<p class="mt-1 text-xs sm:text-sm font-medium tracking-[0.42em] text-slate-200 uppercase">
+AEROSPACE INNOVATION
+</p>
+</div>
+<p class="mt-6 text-xs sm:text-sm font-medium tracking-[0.3em] text-cyan-400 uppercase">
+DESIGN. ENGINEER. ELEVATE.
+</p>
+<p class="mt-6 max-w-2xl mx-auto text-sm sm:text-base text-slate-300 leading-relaxed">
+TRL 3 navigation engineering for Canadian defense and commercial aerial platforms operating in GPS/GNSS-denied or spoofed northern zones—built in Fort McMurray, Alberta.
+</p>
+<div class="mt-9 flex flex-col sm:flex-row items-center justify-center gap-4">
+<a href="#showcase-hub" class="w-full sm:w-auto px-6 py-3.5 rounded-lg bg-white text-obsidian font-semibold text-xs uppercase tracking-[0.18em] hover:bg-cyan-300 transition-colors">
+Launch Aurora-I &amp; Media Hub
+</a>
+<a href="#orbital-system" class="w-full sm:w-auto px-6 py-3.5 rounded-lg glass-panel text-white font-medium text-xs uppercase tracking-[0.18em] hover:border-cyan-400/50 transition-colors">
+Explore Solar Outline
+</a>
+</div>
+<!-- Visual Asset Preview Strip -->
+<div class="mt-14 grid grid-cols-1 sm:grid-cols-3 gap-4 text-left max-w-4xl mx-auto">
+<div class="glass-panel rounded-xl p-3 flex items-center gap-3.5">
+<div class="w-16 h-16 rounded-lg border border-white/15 bg-charcoal flex items-center justify-center shrink-0">
+<svg class="w-11 h-7" viewBox="0 0 64 40" fill="none" aria-hidden="true">
+<path d="M8 32 L56 6 L29 25.5 C24 29 18 31.5 8 32 Z" fill="#f1f5f9" />
+<path d="M16 34 C24 31.5 31 27.5 37 22.5 L34 33.5 C28 32.5 22 33 16 34 Z" fill="#94a3b8" />
+</svg>
+</div>
+<div>
+<p class="text-[11px] font-mono uppercase tracking-wider text-cyan-400">Brand Identity</p>
+<p class="text-sm font-medium text-white">LariumX Aerospace Innovation</p>
+<p class="text-xs text-slate-400">Design. Engineer. Elevate.</p>
+</div>
+</div>
+<div class="glass-panel rounded-xl p-3 flex items-center gap-3.5">
+<div class="w-16 h-16 rounded-lg border border-cyan-400/25 bg-charcoal flex flex-col items-center justify-center shrink-0 text-center">
+<span class="text-xs font-mono font-semibold text-cyan-300">AURORA-I</span>
+<span class="text-[10px] font-mono text-slate-400">TRL 3</span>
+</div>
+<div>
+<p class="text-[11px] font-mono uppercase tracking-wider text-cyan-400">Flagship System</p>
+<p class="text-sm font-medium text-white">Aurora-I Navigation</p>
+<p class="text-xs text-slate-400">GNSS-denied &amp; spoofed zones</p>
+</div>
+</div>
+<div class="glass-panel rounded-xl p-3 flex items-center gap-3.5">
+<div class="w-16 h-16 rounded-lg border border-white/15 bg-charcoal flex flex-col items-center justify-center shrink-0 text-center">
+<span class="text-xs font-mono font-semibold text-white">NORTH</span>
+<span class="text-[10px] font-mono text-slate-400">CANADA</span>
+</div>
+<div>
+<p class="text-[11px] font-mono uppercase tracking-wider text-cyan-400">Operational Scope</p>
+<p class="text-sm font-medium text-white">Defense &amp; Commercial</p>
+<p class="text-xs text-slate-400">Northern aerial platforms</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- AURORA-I NAVIGATION SYSTEM SECTION -->
+<section id="aurora-i" class="py-20 sm:py-24 border-b border-white/10 bg-charcoal/50">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+<div>
+<p class="text-xs font-mono uppercase tracking-[0.22em] text-cyan-400">Flagship Navigation System • TRL 3</p>
+<h2 class="mt-2 text-3xl sm:text-4xl font-semibold tracking-tight text-white">Aurora-I Navigation Architecture</h2>
+</div>
+<p class="max-w-xl text-sm text-slate-300">
+Engineered at TRL 3 for Canadian defense and commercial aerial platforms operating reliably across GPS/GNSS-denied or spoofed northern zones.
+</p>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+<!-- Primary Aurora-I Showcase Card (7 cols) -->
+<article class="lg:col-span-7 glass-panel rounded-2xl p-6 sm:p-8 flex flex-col justify-between border border-cyan-400/20">
+<div>
+<div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+<span class="px-3 py-1 rounded-full text-[11px] font-mono uppercase tracking-widest bg-cyan-400/10 text-cyan-300 border border-cyan-400/25">
+Program • Aurora-I (TRL 3)
+</span>
+<span class="text-xs font-mono text-slate-400">GNSS-DENIED / SPOOFED RESILIENT</span>
+</div>
+<h3 class="text-2xl font-semibold text-white">Resilient Northern Positioning Without GNSS Dependence</h3>
+<p class="mt-3 text-sm text-slate-300 leading-relaxed">
+Aurora-I is a TRL 3 navigation system developed by LariumX Aerospace Inc. for Canadian defense and commercial aerial platforms operating in high-latitude environments where GPS/GNSS signals are degraded, denied, or spoofed.
+</p>
+<!-- Styled Metallic Brand & Emblem Card Visual -->
+<div class="mt-6 rounded-xl overflow-hidden border border-white/10 bg-gradient-to-br from-[#141923] via-[#0b0e14] to-[#06070a] p-6 sm:p-8 relative">
+<div class="flex flex-col items-center justify-center text-center py-4">
+<svg class="w-36 h-16 mb-2" viewBox="0 0 220 90" fill="none" aria-hidden="true">
+<path d="M34 52 L176 8 L96 42 C82 48 68 53 54 57 L97 33 C76 41 55 47 34 52 Z" fill="#f8fafc" />
+<path d="M58 56 C78 49 95 40 110 28 L103 57 C89 53 74 53 58 56 Z" fill="#cbd5e1" />
+</svg>
+<div class="text-2xl sm:text-3xl font-semibold tracking-[0.28em] text-white uppercase">LARIUMX</div>
+<div class="text-[10px] sm:text-xs tracking-[0.34em] text-slate-300 uppercase mt-1">AEROSPACE INNOVATION</div>
+<div class="w-44 h-px bg-white/15 my-4"></div>
+<div class="text-[11px] font-mono tracking-[0.28em] text-cyan-300 uppercase">DESIGN. ENGINEER. ELEVATE.</div>
+</div>
+</div>
+</div>
+<div class="mt-6 pt-5 border-t border-white/10 flex flex-wrap items-center justify-between gap-4">
+<div class="text-xs font-mono text-slate-400">
+MATURITY: <span class="text-cyan-300">TECHNOLOGY READINESS LEVEL 3</span>
+</div>
+<button type="button" onclick="selectPresetTemplate('aurora')" class="px-4 py-2.5 rounded-lg bg-cyan-400/15 hover:bg-cyan-400/25 text-cyan-300 border border-cyan-400/30 text-xs font-mono uppercase tracking-wider transition-colors">
+Load Aurora-I Post Template →
+</button>
+</div>
+</article>
+<!-- Aurora-I Operational Pillars (5 cols) -->
+<div class="lg:col-span-5 flex flex-col gap-4">
+<div class="glass-panel rounded-xl p-5 border border-white/10">
+<p class="text-[11px] font-mono uppercase tracking-wider text-cyan-400">01 • Readiness Level</p>
+<h4 class="mt-1 text-base font-semibold text-white">TRL 3 Proof of Concept</h4>
+<p class="mt-1.5 text-xs sm:text-sm text-slate-300 leading-relaxed">
+Analytical and experimental validation of core navigation principles tailored for high-latitude northern flight conditions.
+</p>
+</div>
+<div class="glass-panel rounded-xl p-5 border border-white/10">
+<p class="text-[11px] font-mono uppercase tracking-wider text-cyan-400">02 • Threat Resilience</p>
+<h4 class="mt-1 text-base font-semibold text-white">GPS / GNSS-Denied &amp; Spoofed Zones</h4>
+<p class="mt-1.5 text-xs sm:text-sm text-slate-300 leading-relaxed">
+Built to maintain navigation continuity when satellite positioning is jammed, unavailable, or deliberately spoofed in northern airspace.
+</p>
+</div>
+<div class="glass-panel rounded-xl p-5 border border-white/10">
+<p class="text-[11px] font-mono uppercase tracking-wider text-cyan-400">03 • Platform Coverage</p>
+<h4 class="mt-1 text-base font-semibold text-white">Canadian Defense &amp; Commercial Aerial</h4>
+<p class="mt-1.5 text-xs sm:text-sm text-slate-300 leading-relaxed">
+Designed for mission versatility across both Canadian defense aviation and commercial northern aerial operations.
+</p>
+</div>
+<div class="glass-panel rounded-xl p-5 border border-white/10">
+<p class="text-[11px] font-mono uppercase tracking-wider text-cyan-400">04 • Base of Operations</p>
+<h4 class="mt-1 text-base font-semibold text-white">Fort McMurray, Alberta</h4>
+<p class="mt-1.5 text-xs sm:text-sm text-slate-300 leading-relaxed">
+Developed in northern Alberta with direct understanding of sub-arctic weather, remote corridors, and northern infrastructure.
+</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- INTERACTIVE SOLAR SYSTEM ORBITAL OUTLINE SECTION -->
+<section id="orbital-system" class="py-20 sm:py-24 border-b border-white/10 bg-obsidian">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
+<div>
+<p class="text-xs font-mono uppercase tracking-[0.22em] text-cyan-400">Interactive Orbital Diagram</p>
+<h2 class="mt-2 text-3xl sm:text-4xl font-semibold tracking-tight text-white">Solar System &amp; Trajectory Outline</h2>
+</div>
+<p class="max-w-xl text-sm text-slate-300">
+Click or tap any planetary orbit or node on the solar outline diagram to inspect orbital parameters, or toggle orbit speed and labels.
+</p>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+<!-- Canvas Container (8 cols) -->
+<div class="lg:col-span-8 orbital-canvas-wrap">
+<canvas id="solarCanvas"></canvas>
+<!-- Floating Controls inside bottom bar -->
+<div class="absolute bottom-3 inset-x-3 flex flex-wrap items-center justify-between gap-2 pointer-events-none">
+<div class="pointer-events-auto inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-obsidian/85 border border-white/15 text-[11px] font-mono text-slate-300">
+<span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
+<span>Click any orbit/body to inspect</span>
+</div>
+<div class="pointer-events-auto flex items-center gap-2">
+<button id="toggleOrbitAnimBtn" type="button" class="px-3 py-1.5 rounded-lg bg-obsidian/85 hover:bg-white/10 border border-white/15 text-[11px] font-mono uppercase tracking-wider text-white transition-colors">
+Pause Motion
+</button>
+<button id="toggleOrbitLabelsBtn" type="button" class="px-3 py-1.5 rounded-lg bg-obsidian/85 hover:bg-white/10 border border-white/15 text-[11px] font-mono uppercase tracking-wider text-cyan-300 transition-colors">
+Labels: ON
+</button>
+</div>
+</div>
+</div>
+<!-- Telemetry Readout Inspector (4 cols) -->
+<aside class="lg:col-span-4 glass-panel rounded-2xl p-6 flex flex-col justify-between">
+<div class="lg:col-span-4 glass-panel rounded-2xl p-6 flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between text-xs font-mono text-cyan-400 uppercase tracking-widest">
+<span>Orbital Node Inspector</span>
+<span id="orbitNodeCode">SOL-00</span>
+</div>
+<h3 id="orbitNodeTitle" class="mt-3 text-2xl font-semibold text-white">Helios Core (Solar Reference)</h3>
+<p id="orbitNodeDesc" class="mt-2.5 text-sm text-slate-300 leading-relaxed">
+Central solar reference frame used for deep-space trajectory geometry, solar flux baselines, and LariumX orbital outline visualization.
+</p>
+<div class="mt-6 space-y-3 border-t border-white/10 pt-5 text-xs font-mono">
+<div class="flex justify-between gap-2">
+<span class="text-slate-400">ORBITAL RADIUS INDEX</span>
+<span id="orbitRadiusVal" class="text-white">0.00 AU (Origin)</span>
+</div>
+<div class="flex justify-between gap-2">
+<span class="text-slate-400">ANGULAR VELOCITY</span>
+<span id="orbitSpeedVal" class="text-cyan-300">0.000 rad/s</span>
+</div>
+<div class="flex justify-between gap-2">
+<span class="text-slate-400">MISSION CORRIDOR</span>
+<span id="orbitMissionVal" class="text-white">Solar Reference</span>
+</div>
+</div>
+</div>
+<!-- Quick Body Selector Pills -->
+<div class="mt-6 pt-5 border-t border-white/10">
+<p class="text-[11px] font-mono uppercase tracking-wider text-slate-400 mb-2.5">Quick Select Body</p>
+<div id="planetButtons" class="flex flex-wrap gap-1.5"></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- INTERACTIVE AURORA-I UPDATES, VIDEO & HTML/CSS/JS SHOWCASE HUB -->
+<section id="showcase-hub" class="py-20 sm:py-24 border-b border-white/10 bg-charcoal/60">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+<div>
+<p class="text-xs font-mono uppercase tracking-[0.22em] text-cyan-400">Interactive Mission &amp; Code Studio</p>
+<h2 class="mt-2 text-3xl sm:text-4xl font-semibold tracking-tight text-white">Aurora-I Feed, Videos &amp; HTML/CSS/JS Showcase</h2>
+</div>
+<p class="max-w-xl text-sm text-slate-300">
+Publish Aurora-I navigation updates, attach video URLs or upload local video files, and run live HTML/CSS/JS snippets or mini-pages right inside your showcase hub.
+</p>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+<!-- LEFT COLUMN: Publish / Post Builder (5 cols) -->
+<div class="lg:col-span-5 glass-panel rounded-2xl p-6 sm:p-7">
+<div class="flex items-center justify-between mb-5">
+<h3 class="text-lg font-semibold text-white">Post to LariumX Hub</h3>
+<span class="text-[11px] font-mono px-2.5 py-1 rounded bg-cyan-400/10 text-cyan-300 border border-cyan-400/25">
+SAVED LOCALLY
+</span>
+</div>
+<form id="postForm" class="space-y-4">
+<div>
+<label for="postTitle" class="block text-xs font-mono uppercase tracking-wider text-slate-300 mb-1.5">
+Update / Showcase Title *
+</label>
+<input
+id="postTitle"
+type="text"
+required
+placeholder="e.g., Aurora-I TRL 3 GNSS-Denied Test Log"
+class="w-full px-3.5 py-2.5 rounded-lg bg-obsidian border border-white/15 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400"
+/>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+<div>
+<label for="postCategory" class="block text-xs font-mono uppercase tracking-wider text-slate-300 mb-1.5">
+Category
+</label>
+<select
+id="postCategory"
+class="w-full px-3 py-2.5 rounded-lg bg-obsidian border border-white/15 text-sm text-white focus:outline-none focus:border-cyan-400"
+>
+<option value="Aurora-I">Aurora-I</option>
+<option value="TRL 3 Navigation">TRL 3 Navigation</option>
+<option value="Video Dispatch">Video Dispatch</option>
+<option value="HTML/CSS/JS Page">HTML/CSS/JS Page</option>
+</select>
+</div>
+<div>
+<label for="postImageUrl" class="block text-xs font-mono uppercase tracking-wider text-slate-300 mb-1.5">
+Image / Artwork URL
+</label>
+<input
+id="postImageUrl"
+type="text"
+value=""
+placeholder="Optional image URL (or leave blank)"
+class="w-full px-3 py-2.5 rounded-lg bg-obsidian border border-white/15 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400"
+/>
+</div>
+</div>
+<div>
+<label for="postSummary" class="block text-xs font-mono uppercase tracking-wider text-slate-300 mb-1.5">
+Mission Notes / Description *
+</label>
+<textarea
+id="postSummary"
+rows="3"
+required
+placeholder="Describe the Aurora-I navigation update, northern flight test, or visual showcase..."
+class="w-full px-3.5 py-2.5 rounded-lg bg-obsidian border border-white/15 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400"
+></textarea>
+</div>
+<!-- Optional Video Link or Local Video File -->
+<div class="p-3.5 rounded-xl bg-obsidian/80 border border-white/10 space-y-3">
+<div class="flex items-center justify-between">
+<span class="text-xs font-mono uppercase tracking-wider text-cyan-300">Video Attachment (Optional)</span>
+<span class="text-[11px] font-mono text-slate-400">MP4 / WebM or URL</span>
+</div>
+<input
+id="postVideoUrl"
+type="text"
+placeholder="Paste direct .mp4 / .webm link (optional)"
+class="w-full px-3 py-2 rounded-lg bg-charcoal border border-white/15 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400"
+/>
+<div>
+<label for="postVideoFile" class="block text-[11px] font-mono text-slate-400 mb-1">Or select a video file from your device:</label>
+<input
+id="postVideoFile"
+type="file"
+accept="video/"
+class="block w-full text-xs text-slate-300 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-mono file:bg-cyan-400/15 file:text-cyan-300 hover:file:bg-cyan-400/25"
+/>
+</div>
+</div>
+<!-- Custom HTML / CSS / JS Page Block -->
+<div class="p-3.5 rounded-xl bg-obsidian/80 border border-white/10 space-y-2.5">
+<div class="flex items-center justify-between gap-2">
+<label for="postCustomCode" class="text-xs font-mono uppercase tracking-wider text-cyan-300">
+Custom HTML / CSS / JS Embed
+</label>
+<button type="button" id="insertStarterSnippetBtn" class="text-[11px] font-mono text-slate-300 hover:text-cyan-300 underline">
+Insert Widget Code
+</button>
+</div>
+<textarea
+id="postCustomCode"
+rows="5"
+placeholder="<style>...</style><div>...</div><script>...</script>"
+class="w-full px-3 py-2 rounded-lg bg-charcoal border border-white/15 font-mono text-xs text-cyan-100 placeholder-slate-600 focus:outline-none focus:border-cyan-400"
+></textarea>
+</div>
+<div class="flex items-center gap-3 pt-1">
+<button type="submit" class="flex-1 py-3 px-4 rounded-lg bg-white hover:bg-cyan-300 text-obsidian font-semibold text-xs uppercase tracking-[0.16em] transition-colors">
+Publish to Feed
+</button>
+<button type="button" id="resetFeedBtn" class="py-3 px-4 rounded-lg border border-white/15 hover:bg-white/5 text-slate-300 text-xs font-mono uppercase tracking-wider transition-colors">
+Reset Defaults
+</button>
+</div>
+<p id="formFeedback" class="text-xs font-mono text-cyan-300 min-h-[1rem]"></p>
+</form>
+</div>
+<!-- RIGHT COLUMN: Filterable Feed + Live HTML/CSS/JS Sandbox (7 cols) -->
+<div class="lg:col-span-7 space-y-6">
+<!-- Filter Tabs -->
+<div class="glass-panel rounded-xl p-2 flex flex-wrap items-center gap-1.5">
+<button type="button" data-filter="All" class="feed-filter-btn active px-3.5 py-2 rounded-lg text-xs font-mono uppercase tracking-wider bg-white text-obsidian font-semibold">
+All Posts
+</button>
+<button type="button" data-filter="Aurora-I" class="feed-filter-btn px-3.5 py-2 rounded-lg text-xs font-mono uppercase tracking-wider text-slate-300 hover:bg-white/10">
+Aurora-I
+</button>
+<button type="button" data-filter="TRL 3 Navigation" class="feed-filter-btn px-3.5 py-2 rounded-lg text-xs font-mono uppercase tracking-wider text-slate-300 hover:bg-white/10">
+TRL 3 Navigation
+</button>
+<button type="button" data-filter="Video Dispatch" class="feed-filter-btn px-3.5 py-2 rounded-lg text-xs font-mono uppercase tracking-wider text-slate-300 hover:bg-white/10">
+Videos
+</button>
+<button type="button" data-filter="HTML/CSS/JS Page" class="feed-filter-btn px-3.5 py-2 rounded-lg text-xs font-mono uppercase tracking-wider text-slate-300 hover:bg-white/10">
+HTML/CSS/JS Pages
+</button>
+</div>
+<!-- Feed Cards List -->
+<div id="showcaseFeed" class="space-y-5"></div>
+<!-- Interactive HTML / CSS / JS Live Page Runner -->
+<div class="glass-panel rounded-2xl p-6 border border-cyan-400/20">
+<div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+<div>
+<span class="text-[11px] font-mono uppercase tracking-widest text-cyan-400">Interactive Code Runner</span>
+<h3 class="text-lg font-semibold text-white">Live HTML / CSS / JS Page Preview</h3>
+</div>
+<div class="flex items-center gap-2">
+<button type="button" id="runSandboxBtn" class="px-3.5 py-2 rounded-lg bg-cyan-400 text-obsidian font-semibold text-xs font-mono uppercase tracking-wider hover:bg-cyan-300 transition-colors">
+Run Code
+</button>
+<button type="button" id="copySandboxBtn" class="px-3 py-2 rounded-lg border border-white/15 text-slate-200 hover:bg-white/5 text-xs font-mono uppercase tracking-wider transition-colors">
+Copy HTML
+</button>
+</div>
+</div>
+<textarea
+id="sandboxEditor"
+rows="8"
+class="w-full p-3.5 rounded-xl bg-obsidian border border-white/15 font-mono text-xs text-slate-200 focus:outline-none focus:border-cyan-400 mb-4"
+></textarea>
+<div class="rounded-xl overflow-hidden border border-white/15 bg-obsidian">
+<div class="px-3.5 py-2 bg-charcoal border-b border-white/10 flex items-center justify-between text-[11px] font-mono text-slate-400">
+<span>SANDBOX OUTPUT</span>
+<span id="sandboxStatus" class="text-cyan-400">READY</span>
+</div>
+<iframe
+id="sandboxFrame"
+title="LariumX Custom HTML CSS JS Preview"
+sandbox="allow-scripts"
+class="w-full h-56 bg-obsidian"
+></iframe>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- INDIGENOUS AEROSPACE & FORT MCMURRAY FOOTER -->
+<footer id="indigenous-aerospace" class="bg-obsidian py-14">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-10 border-b border-white/10">
+<div>
+<div class="flex items-center gap-2.5">
+<svg class="w-8 h-5 text-white shrink-0" viewBox="0 0 140 68" fill="none" aria-hidden="true">
+<path d="M16 52 L126 7 L64 41 C54 46.5 44 51 32 54 L64 34 C50 40 33 47 16 52 Z" fill="#f8fafc" />
+<path d="M36 55 C52 49 66 41 78 30 L72 56 C61 52 49 52 36 55 Z" fill="#cbd5e1" />
+</svg>
+<span class="text-sm sm:text-base font-semibold tracking-[0.24em] text-white">LARIUMX AEROSPACE INNOVATION</span>
+</div>
+<p class="mt-2 text-xs font-mono tracking-[0.24em] text-cyan-400 uppercase">DESIGN. ENGINEER. ELEVATE.</p>
+<p class="mt-4 text-sm text-slate-400 leading-relaxed">
+Indigenous-owned aerospace engineering &amp; TRL 3 navigation development based in Fort McMurray, Alberta, Canada.
+</p>
+</div>
+<div>
+<h4 class="text-xs font-mono uppercase tracking-[0.2em] text-slate-300 mb-3">Platform Sections</h4>
+<ul class="space-y-2 text-sm text-slate-400">
+<li><a href="#aurora-i" class="hover:text-cyan-400 transition-colors">Aurora-I TRL 3 Navigation</a></li>
+<li><a href="#orbital-system" class="hover:text-cyan-400 transition-colors">Solar &amp; Orbital Outline</a></li>
+<li><a href="#showcase-hub" class="hover:text-cyan-400 transition-colors">Mission Video &amp; Code Hub</a></li>
+</ul>
+</div>
+<div>
+<h4 class="text-xs font-mono uppercase tracking-[0.2em] text-slate-300 mb-3">Headquarters</h4>
+<p class="text-sm text-slate-300">Fort McMurray, Alberta, Canada</p>
+<p class="mt-1 text-xs font-mono text-slate-400">NORTHERN CANADIAN AEROSPACE HUB</p>
+<p class="mt-4 text-xs text-slate-400 leading-relaxed">
+Built to host Aurora-I updates, video dispatches, and custom HTML/CSS/JS showcase modules in one place.
+</p>
+</div>
+</div>
+<div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs font-mono text-slate-500">
+<span>© <span id="yearSpan">2026</span> LARIUMX AEROSPACE INNOVATION. ALL RIGHTS RESERVED.</span>
+<span>DESIGN. ENGINEER. ELEVATE.</span>
+</div>
+</div>
+</footer>
+</main>
+<script>
+/**
+	◦	LariumX Aerospace Inc. Interactive Application Logic 
+	◦	- Mobile navigation drawer 
+	◦	- Interactive Solar System orbital outline canvas (mouse & touch friendly) 
+	◦	- Aurora-I / Borealis-50T / Video / HTML-CSS-JS feed & localStorage persistence 
+	◦	- Live HTML/CSS/JS sandbox iframe runner 
+	◦	/ 
+(function () {
+"use strict";
+// Set current year in footer
+const yearEl = document.getElementById("yearSpan");
+if (yearEl) {
+yearEl.textContent = new Date().getFullYear();
+}
+// Mobile menu toggle
+const mobileBtn = document.getElementById("mobileMenuBtn");
+const mobileMenu = document.getElementById("mobileMenu");
+if (mobileBtn && mobileMenu) {
+mobileBtn.addEventListener("click", () => {
+mobileMenu.classList.toggle("hidden");
+});
+mobileMenu.querySelectorAll("a").forEach((link) => {
+link.addEventListener("click", () => mobileMenu.classList.add("hidden"));
+});
+}
+// =====================================================================
+// 1. INTERACTIVE SOLAR SYSTEM ORBITAL OUTLINE (CANVAS)
+// =====================================================================
+const solarCanvas = document.getElementById("solarCanvas");
+const toggleOrbitAnimBtn = document.getElementById("toggleOrbitAnimBtn");
+const toggleOrbitLabelsBtn = document.getElementById("toggleOrbitLabelsBtn");
+const planetButtonsWrap = document.getElementById("planetButtons");
+const orbitNodeCode = document.getElementById("orbitNodeCode");
+const orbitNodeTitle = document.getElementById("orbitNodeTitle");
+const orbitNodeDesc = document.getElementById("orbitNodeDesc");
+const orbitRadiusVal = document.getElementById("orbitRadiusVal");
+const orbitSpeedVal = document.getElementById("orbitSpeedVal");
+const orbitMissionVal = document.getElementById("orbitMissionVal");
+const solarBodies = [
+{
+id: "sun",
+code: "SOL-00",
+name: "Helios Core (Sun)",
+radiusRatio: 0,
+au: "0.00 AU (Origin)",
+speed: 0,
+speedLabel: "0.000 rad/s",
+angle: 0,
+size: 13,
+color: "#fbbf24",
+mission: "Solar Reference Frame",
+desc: "Central solar coordinate origin providing illumination and orbital reference geometry across the inner and outer system outline."
+},
+{
+id: "mercury",
+code: "ORB-01",
+name: "Mercury Orbit",
+radiusRatio: 0.14,
+au: "0.39 AU",
+speed: 0.018,
+speedLabel: "0.018 rad/s",
+angle: 0.6,
+size: 4.5,
+color: "#cbd5e1",
+mission: "Inner Solar Flux Baseline",
+desc: "High-eccentricity inner orbit outline useful for thermal shielding and high-intensity solar sensor modeling."
+},
+{
+id: "venus",
+code: "ORB-02",
+name: "Venus Orbit",
+radiusRatio: 0.23,
+au: "0.72 AU",
+speed: 0.012,
+speedLabel: "0.012 rad/s",
+angle: 2.1,
+size: 6,
+color: "#f59e0b",
+mission: "Dense Atmosphere Reference",
+desc: "Near-circular inner orbital track representing dense planetary atmospheric entry and radar profiling geometry."
+},
+{
+id: "earth",
+code: "ORB-03",
+name: "Earth & Aurora Corridor",
+radiusRatio: 0.34,
+au: "1.00 AU",
+speed: 0.0085,
+speedLabel: "0.0085 rad/s",
+angle: 3.8,
+size: 7,
+color: "#38bdf8",
+mission: "Aurora-I & Fort McMurray Base",
+desc: "Primary home orbit and high-latitude auroral observation corridor supporting LariumX Aerospace engineering and flight concepts."
+},
+{
+id: "mars",
+code: "ORB-04",
+name: "Mars Transfer Orbit",
+radiusRatio: 0.45,
+au: "1.52 AU",
+speed: 0.006,
+speedLabel: "0.0060 rad/s",
+angle: 5.1,
+size: 5.5,
+color: "#f87171",
+mission: "Long-Range Trajectory Node",
+desc: "Outer rocky orbital ring illustrating interplanetary transfer arcs and extended autonomous navigation paths."
+},
+{
+id: "jupiter",
+code: "ORB-05",
+name: "Jupiter Outer Ring",
+radiusRatio: 0.63,
+au: "5.20 AU",
+speed: 0.0032,
+speedLabel: "0.0032 rad/s",
+angle: 1.3,
+size: 9.5,
+color: "#e2e8f0",
+mission: "Deep-Space Scale Outline",
+desc: "Wide outer solar outline representing extended deep-space telemetry ranges and magnetospheric scale benchmarks."
+},
+{
+id: "saturn",
+code: "ORB-06",
+name: "Saturnian Ring Arc",
+radiusRatio: 0.82,
+au: "9.58 AU",
+speed: 0.002,
+speedLabel: "0.0020 rad/s",
+angle: 4.4,
+size: 8,
+color: "#bae6fd",
+mission: "Outer System Boundary Outline",
+desc: "Outer ring-plane outline demonstrating multi-ring orbital geometry within the LariumX visual solar map."
+}
+];
+let selectedBody = solarBodies[3]; // Default to Earth & Aurora Corridor
+let orbitAnimating = true;
+let showOrbitLabels = true;
+let screenPositions = [];
+function updateOrbitInspector(body) {
+selectedBody = body;
+if (!orbitNodeCode) return;
+orbitNodeCode.textContent = body.code;
+orbitNodeTitle.textContent = body.name;
+orbitNodeDesc.textContent = body.desc;
+orbitRadiusVal.textContent = body.au;
+orbitSpeedVal.textContent = body.speedLabel;
+orbitMissionVal.textContent = body.mission;
+// Highlight active quick-select pill
+planetButtonsWrap.querySelectorAll("button").forEach((btn) => {
+const active = btn.dataset.bodyId === body.id;
+btn.className = active
+? "px-2.5 py-1 rounded-md text-[11px] font-mono bg-cyan-400 text-obsidian font-semibold"
+: "px-2.5 py-1 rounded-md text-[11px] font-mono bg-obsidian border border-white/15 text-slate-300 hover:border-cyan-400/50";
+});
+}
+// Build quick select buttons
+if (planetButtonsWrap) {
+solarBodies.forEach((body) => {
+const btn = document.createElement("button");
+btn.type = "button";
+btn.dataset.bodyId = body.id;
+btn.textContent = body.name.split(" ")[0];
+btn.addEventListener("click", () => updateOrbitInspector(body));
+planetButtonsWrap.appendChild(btn);
+});
+updateOrbitInspector(selectedBody);
+}
+if (toggleOrbitAnimBtn) {
+toggleOrbitAnimBtn.addEventListener("click", () => {
+orbitAnimating = !orbitAnimating;
+toggleOrbitAnimBtn.textContent = orbitAnimating ? "Pause Motion" : "Resume Motion";
+});
+}
+if (toggleOrbitLabelsBtn) {
+toggleOrbitLabelsBtn.addEventListener("click", () => {
+showOrbitLabels = !showOrbitLabels;
+toggleOrbitLabelsBtn.textContent = showOrbitLabels ? "Labels: ON" : "Labels: OFF";
+});
+}
+function resizeSolarCanvas() {
+if (!solarCanvas) return;
+const rect = solarCanvas.parentElement.getBoundingClientRect();
+const dpr = Math.min(window.devicePixelRatio || 1, 2);
+const width = Math.max(300, Math.floor(rect.width));
+const height = 430;
+solarCanvas.width = Math.floor(width * dpr);
+solarCanvas.height = Math.floor(height * dpr);
+solarCanvas.style.height = height + "px";
+const ctx = solarCanvas.getContext("2d");
+ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+function drawSolarOutline() {
+if (!solarCanvas) return;
+const ctx = solarCanvas.getContext("2d");
+const dpr = Math.min(window.devicePixelRatio || 1, 2);
+const width = solarCanvas.width / dpr;
+const height = solarCanvas.height / dpr;
+const cx = width * 0.5;
+const cy = height * 0.5;
+const maxOrbitR = Math.min(width * 0.45, height * 0.44);
+ctx.clearRect(0, 0, width, height);
+// Subtle coordinate crosshairs
+ctx.save();
+ctx.strokeStyle = "rgba(214, 220, 229, 0.06)";
+ctx.lineWidth = 1;
+ctx.setLineDash([4, 6]);
+ctx.beginPath();
+ctx.moveTo(24, cy);
+ctx.lineTo(width - 24, cy);
+ctx.moveTo(cx, 20);
+ctx.lineTo(cx, height - 20);
+ctx.stroke();
+ctx.restore();
+screenPositions = [];
+solarBodies.forEach((body) => {
+if (orbitAnimating && body.speed > 0) {
+body.angle += body.speed;
+}
+const orbitR = body.radiusRatio * maxOrbitR;
+if (orbitR > 0) {
+// Draw orbital outline ring
+const isSelectedOrbit = selectedBody && selectedBody.id === body.id;
+ctx.beginPath();
+ctx.ellipse(cx, cy, orbitR, orbitR * 0.72, -0.14, 0, Math.PI * 2);
+ctx.strokeStyle = isSelectedOrbit
+? "rgba(56, 189, 248, 0.75)"
+: "rgba(214, 220, 229, 0.18)";
+ctx.lineWidth = isSelectedOrbit ? 1.8 : 1;
+ctx.stroke();
+}
+const px = orbitR === 0 ? cx : cx + Math.cos(body.angle) * orbitR;
+const py = orbitR === 0 ? cy : cy + Math.sin(body.angle) * (orbitR * 0.72);
+// Saturn ring outline decoration
+if (body.id === "saturn") {
+ctx.save();
+ctx.translate(px, py);
+ctx.rotate(-0.35);
+ctx.beginPath();
+ctx.ellipse(0, 0, body.size * 2.1, body.size * 0.65, 0, 0, Math.PI * 2);
+ctx.strokeStyle = "rgba(186, 230, 253, 0.65)";
+ctx.lineWidth = 1.2;
+ctx.stroke();
+ctx.restore();
+}
+// Selection ring around active body
+if (selectedBody && selectedBody.id === body.id) {
+ctx.beginPath();
+ctx.arc(px, py, body.size + 6, 0, Math.PI * 2);
+ctx.strokeStyle = "rgba(56, 189, 248, 0.7)";
+ctx.lineWidth = 1.4;
+ctx.stroke();
+}
+// Planet / Sun disc
+ctx.beginPath();
+ctx.arc(px, py, body.size, 0, Math.PI * 2);
+ctx.fillStyle = body.color;
+ctx.fill();
+if (showOrbitLabels) {
+ctx.font = "11px 'JetBrains Mono', monospace";
+ctx.fillStyle = selectedBody && selectedBody.id === body.id ? "#38bdf8" : "rgba(226, 232, 240, 0.78)";
+ctx.fillText(body.name.split(" (")[0], px + body.size + 6, py + 4);
+}
+screenPositions.push({ body, x: px, y: py, hitRadius: Math.max(body.size + 12, 16) });
+});
+}
+function handleSolarPointerSelect(clientX, clientY) {
+if (!solarCanvas) return;
+const rect = solarCanvas.getBoundingClientRect();
+const x = clientX - rect.left;
+const y = clientY - rect.top;
+let closest = null;
+let bestDist = Infinity;
+for (const item of screenPositions) {
+const dist = Math.hypot(x - item.x, y - item.y);
+if (dist <= item.hitRadius && dist < bestDist) {
+bestDist = dist;
+closest = item.body;
+}
+}
+if (closest) {
+updateOrbitInspector(closest);
+}
+}
+if (solarCanvas) {
+solarCanvas.addEventListener("click", (e) => handleSolarPointerSelect(e.clientX, e.clientY));
+solarCanvas.addEventListener("touchstart", (e) => {
+if (e.touches && e.touches.length > 0) {
+handleSolarPointerSelect(e.touches[0].clientX, e.touches[0].clientY);
+}
+}, { passive: true });
+}
+window.addEventListener("resize", () => {
+resizeSolarCanvas();
+drawSolarOutline();
+});
+window.addEventListener("load", () => {
+resizeSolarCanvas();
+function solarLoop() {
+drawSolarOutline();
+requestAnimationFrame(solarLoop);
+}
+solarLoop();
+});
+
+// =====================================================================
+// 2. AURORA-I UPDATES, VIDEO & HTML/CSS/JS SHOWCASE HUB
+// =====================================================================
+const STORAGE_KEY = "lariumx_aurora_showcase_v2";
+const defaultPosts = [
+{
+id: "post-aurora-1",
+title: "Aurora-I TRL 3 Navigation Architecture for Northern Airspace",
+category: "Aurora-I",
+date: "Nov 2026 • Fort McMurray, AB",
+summary: "Aurora-I advances TRL 3 navigation capability for Canadian defense and commercial aerial platforms operating in GPS/GNSS-denied or spoofed northern zones.",
+image: "",
+videoUrl: "",
+customCode: `<div style="font-family:Inter,sans-serif;padding:16px;color:#e2e8f0;background:#090c12;height:100%;box-sizing:border-box;">
+<div style="font-size:11px;letter-spacing:0.18em;color:#38bdf8;text-transform:uppercase;">Aurora-I • TRL 3 Navigation</div>
+<h4 style="margin:6px 0 10px;font-size:18px;color:#fff;">Design. Engineer. Elevate.</h4>
+<p style="margin:0;font-size:13px;color:#94a3b8;">GNSS-denied &amp; spoofed northern zone resilient • Fort McMurray, Alberta</p>
+</div>`
+},
+{
+id: "post-html-js-widget",
+title: "Interactive HTML / CSS / JS Navigation Mode Check",
+category: "HTML/CSS/JS Page",
+date: "Nov 2026 • Interactive Module",
+summary: "Sample interactive HTML, CSS, and JavaScript page widget embedded directly inside LariumX's Aurora-I showcase feed.",
+image: "",
+videoUrl: "",
+customCode: `<style>
+body { margin:0; font-family:Inter,sans-serif; background:#07090e; color:#f1f5f9; display:flex; align-items:center; justify-content:center; height:100%; }
+.card { border:1px solid rgba(56,189,248,0.3); background:#0f141e; padding:18px; border-radius:12px; width:90%; max-width:420px; }
+button { background:#38bdf8; color:#06070a; border:none; padding:8px 14px; border-radius:8px; font-weight:600; cursor:pointer; margin-top:10px; }
+</style>
+<div class="card">
+<div style="font-size:11px;color:#38bdf8;letter-spacing:0.15em;">AURORA-I • TRL 3 SIMULATOR</div>
+<div id="readout" style="font-size:16px;margin-top:6px;">Mode: GNSS-Denied Northern Corridor</div>
+<button onclick="cycleMode()">Cycle Environment Mode</button>
+</div>
+<script>
+const modes = [
+"GNSS-Denied Northern Corridor",
+"Spoofed Signal Mitigation Profile",
+"Defense & Commercial Aerial Reference"
+];
+let idx = 0;
+function cycleMode() {
+idx = (idx + 1) % modes.length;
+document.getElementById("readout").textContent = "Mode: " + modes[idx];
+}
+</script>`
+}
+];
+let posts = [];
+let activeCategoryFilter = "All";
+let uploadedVideoObjectUrl = "";
+function loadPosts() {
+try {
+const saved = localStorage.getItem(STORAGE_KEY);
+if (saved) {
+const parsed = JSON.parse(saved);
+if (Array.isArray(parsed) && parsed.length > 0) {
+posts = parsed;
+return;
+}
+}
+} catch (err) {
+console.warn("Unable to read saved showcase posts:", err);
+}
+posts = [...defaultPosts];
+}
+function savePosts() {
+try {
+// Avoid storing temporary blob URLs across reloads
+const serializable = posts.map((p) => ({
+...p,
+videoUrl: p.videoUrl && p.videoUrl.startsWith("blob:") ? "" : p.videoUrl
+}));
+localStorage.setItem(STORAGE_KEY, JSON.stringify(serializable));
+} catch (err) {
+console.warn("Unable to persist posts to localStorage:", err);
+}
+}
+function escapeHtml(str) {
+return String(str || "")
+.replace(/&/g, "&amp;")
+.replace(/</g, "&lt;")
+.replace(/>/g, "&gt;")
+.replace(/"/g, "&quot;");
+}
+function renderFeed() {
+const feedContainer = document.getElementById("showcaseFeed");
+if (!feedContainer) return;
+const filtered = activeCategoryFilter === "All"
+? posts
+: posts.filter((p) => p.category === activeCategoryFilter);
+if (filtered.length === 0) {
+feedContainer.innerHTML = `
+<div class="glass-panel rounded-2xl p-8 text-center text-sm text-slate-400">
+No entries under <span class="text-cyan-300 font-mono">${escapeHtml(activeCategoryFilter)}</span> yet. Use the form on the left to publish one.
+</div>`;
+return;
+}
+feedContainer.innerHTML = filtered.map((post) => {
+const hasImage = Boolean(post.image && post.image.trim());
+const hasVideo = Boolean(post.videoUrl && post.videoUrl.trim());
+const hasCode = Boolean(post.customCode && post.customCode.trim());
+return `
+<article class="glass-panel rounded-2xl p-6 border border-white/10">
+<div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+<span class="px-2.5 py-1 rounded-md text-[11px] font-mono uppercase tracking-wider bg-cyan-400/10 text-cyan-300 border border-cyan-400/25">
+${escapeHtml(post.category)}
+</span>
+<div class="flex items-center gap-3">
+<span class="text-xs font-mono text-slate-400">${escapeHtml(post.date)}</span>
+<button type="button" data-delete-id="${escapeHtml(post.id)}" class="delete-post-btn text-xs font-mono text-slate-500 hover:text-rose-400 transition-colors">
+Delete
+</button>
+</div>
+</div>
+<h3 class="text-xl font-semibold text-white">${escapeHtml(post.title)}</h3>
+<p class="mt-2 text-sm text-slate-300 leading-relaxed">${escapeHtml(post.summary)}</p>
+${hasImage ? `
+<div class="mt-4 rounded-xl overflow-hidden border border-white/10 bg-obsidian">
+<img
+src="${escapeHtml(post.image)}"
+alt="${escapeHtml(post.title)}"
+onerror="this.src='https://placehold.co/800x360/0b0e14/38bdf8?text=LARIUMX+SHOWCASE+MEDIA'"
+class="w-full max-h-64 object-cover"
+/>
+</div>
+` : ""}
+${hasVideo ? `
+<div class="mt-4 rounded-xl overflow-hidden border border-white/10 bg-obsidian">
+<video controls preload="metadata" class="w-full max-h-72 bg-black">
+<source src="${escapeHtml(post.videoUrl)}" />
+Your browser does not support video playback for this source.
+</video>
+</div>
+` : ""}
+${hasCode ? `
+<div class="mt-4 pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-2">
+<span class="text-xs font-mono text-slate-400">Includes custom HTML / CSS / JS page code</span>
+<button type="button" data-load-code-id="${escapeHtml(post.id)}" class="load-code-btn px-3 py-1.5 rounded-lg bg-cyan-400/15 hover:bg-cyan-400/25 text-cyan-300 border border-cyan-400/30 text-xs font-mono uppercase tracking-wider">
+Load Into Live Runner →
+</button>
+</div>
+` : ""}
+</article>
+`;
+}).join("");
+// Wire up delete & load-code buttons
+feedContainer.querySelectorAll(".delete-post-btn").forEach((btn) => {
+btn.addEventListener("click", () => {
+const targetId = btn.dataset.deleteId;
+posts = posts.filter((p) => p.id !== targetId);
+savePosts();
+renderFeed();
+});
+});
+feedContainer.querySelectorAll(".load-code-btn").forEach((btn) => {
+btn.addEventListener("click", () => {
+const target = posts.find((p) => p.id === btn.dataset.loadCodeId);
+if (target && target.customCode) {
+loadCodeIntoSandbox(target.customCode);
+document.getElementById("sandboxFrame").scrollIntoView({ behavior: "smooth", block: "center" });
+}
+});
+});
+}
+// Filter buttons wiring
+document.querySelectorAll(".feed-filter-btn").forEach((btn) => {
+btn.addEventListener("click", () => {
+activeCategoryFilter = btn.dataset.filter;
+document.querySelectorAll(".feed-filter-btn").forEach((b) => {
+const active = b.dataset.filter === activeCategoryFilter;
+b.className = active
+? "feed-filter-btn px-3.5 py-2 rounded-lg text-xs font-mono uppercase tracking-wider bg-white text-obsidian font-semibold"
+: "feed-filter-btn px-3.5 py-2 rounded-lg text-xs font-mono uppercase tracking-wider text-slate-300 hover:bg-white/10";
+});
+renderFeed();
+});
+});
+// Handle local video file input
+const videoFileInput = document.getElementById("postVideoFile");
+if (videoFileInput) {
+videoFileInput.addEventListener("change", () => {
+const file = videoFileInput.files && videoFileInput.files[0];
+if (file) {
+if (uploadedVideoObjectUrl) {
+URL.revokeObjectURL(uploadedVideoObjectUrl);
+}
+uploadedVideoObjectUrl = URL.createObjectURL(file);
+document.getElementById("postVideoUrl").value = uploadedVideoObjectUrl;
+}
+});
+}
+// Preset template helper called from Aurora-I / Borealis-50T cards
+window.selectPresetTemplate = function (kind) {
+const titleInput = document.getElementById("postTitle");
+const catSelect = document.getElementById("postCategory");
+// Preset template helper called from Aurora-I card
+window.selectPresetTemplate = function (kind) {
+const titleInput = document.getElementById("postTitle");
+const catSelect = document.getElementById("postCategory");
+const summaryInput = document.getElementById("postSummary");
+if (kind === "aurora") {
+titleInput.value = "Aurora-I TRL 3 Northern Navigation Update";
+catSelect.value = "Aurora-I";
+summaryInput.value = "Aurora-I TRL 3 navigation update for Canadian defense and commercial aerial platforms in GPS/GNSS-denied or spoofed northern zones.";
+}
+document.getElementById("showcase-hub").scrollIntoView({ behavior: "smooth" });
+};
+// Insert starter HTML/CSS/JS snippet into post form
+const insertSnippetBtn = document.getElementById("insertStarterSnippetBtn");
+if (insertSnippetBtn) {
+insertSnippetBtn.addEventListener("click", () => {
+document.getElementById("postCustomCode").value = `<style>
+body { margin:0; font-family:Inter,sans-serif; background:#070a10; color:#e2e8f0; padding:16px; }
+.badge { color:#38bdf8; font-size:11px; letter-spacing:0.16em; text-transform:uppercase; }
+</style>
+<div class="badge">LariumX Custom HTML/CSS/JS Module</div>
+<h3 style="margin:6px 0;color:#fff;">Aurora-I Payload Status</h3>
+<p id="statusText" style="font-size:13px;color:#94a3b8;">Systems check nominal.</p>
+<script>
+document.getElementById("statusText").textContent = "Systems check nominal • Ready for display.";
+</script>`;
+});
+}
+// Form submission handler
+const postForm = document.getElementById("postForm");
+const formFeedback = document.getElementById("formFeedback");
+if (postForm) {
+postForm.addEventListener("submit", (e) => {
+e.preventDefault();
+try {
+const title = document.getElementById("postTitle").value.trim();
+const category = document.getElementById("postCategory").value;
+const image = document.getElementById("postImageUrl").value.trim();
+const summary = document.getElementById("postSummary").value.trim();
+const videoUrl = document.getElementById("postVideoUrl").value.trim();
+const customCode = document.getElementById("postCustomCode").value.trim();
+if (!title || !summary) return;
+const newPost = {
+id: "post-" + Date.now(),
+title,
+category,
+date: new Date().toLocaleDateString("en-CA", { month: "short", day: "numeric", year: "numeric" }),
+summary,
+image,
+videoUrl,
+customCode
+};
+posts.unshift(newPost);
+savePosts();
+renderFeed();
+postForm.reset();
+document.getElementById("postImageUrl").value = "8049_2.png";
+uploadedVideoObjectUrl = "";
+if (formFeedback) {
+formFeedback.textContent = "Published to LariumX feed.";
+setTimeout(() => { formFeedback.textContent = ""; }, 3000);
+}
+} catch (err) {
+if (formFeedback) {
+formFeedback.textContent = "Could not publish post: " + err.message;
+}
+}
+});
+}
+const resetFeedBtn = document.getElementById("resetFeedBtn");
+if (resetFeedBtn) {
+resetFeedBtn.addEventListener("click", () => {
+posts = [...defaultPosts];
+savePosts();
+renderFeed();
+if (formFeedback) {
+formFeedback.textContent = "Feed restored to default LariumX entries.";
+setTimeout(() => { formFeedback.textContent = ""; }, 3000);
+}
+});
+}
+
+// =====================================================================
+// 3. LIVE HTML / CSS / JS SANDBOX RUNNER
+// =====================================================================
+const sandboxEditor = document.getElementById("sandboxEditor");
+const sandboxFrame = document.getElementById("sandboxFrame");
+const runSandboxBtn = document.getElementById("runSandboxBtn");
+const copySandboxBtn = document.getElementById("copySandboxBtn");
+const sandboxStatus = document.getElementById("sandboxStatus");
+const defaultSandboxHtml = `<!DOCTYPE html>
+<html>
+<head>
+<style>
+body {
+margin: 0;
+padding: 20px;
+font-family: Inter, system-ui, sans-serif;
+background: #07090f;
+color: #f8fafc;
+}
+.panel {
+border: 1px solid rgba(56, 189, 248, 0.35);
+background: rgba(15, 20, 30, 0.9);
+border-radius: 12px;
+padding: 18px;
+}
+.tag {
+font-size: 11px;
+letter-spacing: 0.18em;
+text-transform: uppercase;
+color: #38bdf8;
+}
+button {
+margin-top: 12px;
+padding: 8px 14px;
+border-radius: 8px;
+border: none;
+background: #ffffff;
+color: #06070a;
+font-weight: 600;
+cursor: pointer;
+}
+</style>
+</head>
+<body>
+<div class="panel">
+<div class="tag">LariumX • Aurora-I Page Preview</div>
+<h3 style="margin:6px 0 8px;">Design. Engineer. Elevate.</h3>
+<p id="msg" style="margin:0;color:#94a3b8;font-size:13px;">Edit HTML, CSS, or JS above and click Run Code.</p>
+<button onclick="pingSystem()">Run Telemetry Ping</button>
+</div>
+<script>
+let pings = 0;
+function pingSystem() {
+pings += 1;
+document.getElementById("msg").textContent = "Aurora-I link verified — Ping #" + pings + " from Fort McMurray.";
+}
+</script>
+</body>
+</html>`;
+function loadCodeIntoSandbox(code) {
+if (!sandboxEditor || !sandboxFrame) return;
+sandboxEditor.value = code;
+sandboxFrame.srcdoc = code;
+if (sandboxStatus) {
+sandboxStatus.textContent = "RENDERED " + new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+}
+}
+if (runSandboxBtn) {
+runSandboxBtn.addEventListener("click", () => loadCodeIntoSandbox(sandboxEditor.value));
+}
+if (copySandboxBtn) {
+copySandboxBtn.addEventListener("click", () => {
+if (!sandboxEditor) return;
+sandboxEditor.select();
+try {
+document.execCommand("copy");
+if (sandboxStatus) sandboxStatus.textContent = "COPIED TO CLIPBOARD";
+} catch (e) {
+if (sandboxStatus) sandboxStatus.textContent = "SELECT & COPY MANUALLY";
+}
+});
+}
+// Initialize feed and sandbox on startup
+loadPosts();
+renderFeed();
+loadCodeIntoSandbox(defaultSandboxHtml);
+})();
+</script>
+</body>
+</html>
+```
