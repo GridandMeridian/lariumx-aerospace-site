@@ -1,20 +1,19 @@
 ```html
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en" class="scroll-smooth">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>LariumX Aerospace Inc. | Aurora-I</title>
-<!-- Load Tailwind CSS for responsive layout and dark aerospace styling -->
+<!-- Load Tailwind CSS for responsive minimalist white/slate aerospace layout -->
 <script src="https://cdn.tailwindcss.com"></script>
 <!-- Load Inter, Space Grotesk, and JetBrains Mono typography -->
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
 <script>
-// Configure Tailwind design tokens matching LariumX Aerospace Inc. dark brushed-slate and cyan/blue identity
+// Configure Tailwind design tokens for predominantly white (#FFFFFF / #F8FAFC) minimalist aesthetic with aerospace blue highlights
 tailwind.config = {
-darkMode: 'class',
 theme: {
 extend: {
 fontFamily: {
@@ -23,102 +22,76 @@ display: ['Space Grotesk', 'Inter', 'sans-serif'],
 mono: ['JetBrains Mono', 'monospace']
 },
 colors: {
-obsidian: '#05080F',
-slatevoid: '#0B111E',
-steelplate: '#111A2C',
-aerocyan: '#38BDF8',
-aeroblue: '#0EA5E9',
-deepblue: '#1D4ED8',
-crisp: '#F8FAFC',
-solarcore: '#F6BD60'
+aeroblue: '#0284C7',
+electricblue: '#2563EB',
+ink: '#0F172A',
+mutedink: '#475569',
+surface: '#FFFFFF',
+softslate: '#F8FAFC',
+solarwarm: '#F59E0B'
 }
 }
 }
 };
 </script>
 <style>
-/* Base obsidian aerospace canvas & smooth scroll /
-html {
-scroll-behavior: smooth;
-background-color: #05080F;
-color: #F8FAFC;
-}
-body {
-background-color: #05080F;
-background-image:
-radial-gradient(ellipse 75% 45% at 50% 22%, rgba(56, 189, 248, 0.10), rgba(14, 165, 233, 0.03) 55%, transparent 80%),
-radial-gradient(ellipse 60% 40% at 85% 65%, rgba(29, 78, 216, 0.08), transparent 70%),
-linear-gradient(180deg, #05080F 0%, #09101D 52%, #05080F 100%);
-min-height: 100vh;
+/* Crisp minimalist white canvas /
+html, body {
+background-color: #FFFFFF;
+color: #0F172A;
 overflow-x: hidden;
 }
-/* Subtle brushed metal horizontal micro-grain overlay /
-.brushed-grain::before {
-content: "";
-position: fixed;
-inset: 0;
-pointer-events: none;
-z-index: 50;
-opacity: 0.032;
-background-image: repeating-linear-gradient(
-0deg,
-rgba(255, 255, 255, 0.45) 0px,
-rgba(255, 255, 255, 0.45) 1px,
-transparent 1px,
-transparent 3px
-);
+/* Subtle hero atmospheric radial tint on crisp white /
+.hero-canvas-bg {
+background-color: #FFFFFF;
+background-image:
+radial-gradient(ellipse 68% 46% at 50% 34%, rgba(2, 132, 199, 0.06), rgba(37, 99, 235, 0.02) 55%, transparent 80%),
+linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%);
 }
-/* Executive dark steel card styling /
-.aerospace-panel {
-background: linear-gradient(155deg, rgba(17, 26, 44, 0.88), rgba(8, 13, 24, 0.96));
-border: 1px solid rgba(56, 189, 248, 0.18);
-box-shadow:
-0 24px 48px -28px rgba(0, 0, 0, 0.95),
-inset 0 1px 0 rgba(248, 250, 252, 0.07);
+/* Clean elevated white card with crisp hairline border /
+.minimal-card {
+background: #FFFFFF;
+border: 1px solid #E2E8F0;
+box-shadow: 0 10px 30px -15px rgba(15, 23, 42, 0.07);
 transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
 }
-.aerospace-panel:hover {
-border-color: rgba(56, 189, 248, 0.48);
+.minimal-card:hover {
+border-color: rgba(2, 132, 199, 0.45);
 transform: translateY(-2px);
-box-shadow:
-0 28px 54px -24px rgba(14, 165, 233, 0.16),
-inset 0 1px 0 rgba(248, 250, 252, 0.12);
+box-shadow: 0 18px 36px -16px rgba(2, 132, 199, 0.14);
 }
-/* Metallic silver gradient text for primary wordmark /
-.metallic-wordmark {
-background: linear-gradient(180deg, #FFFFFF 0%, #E2E8F0 48%, #94A3B8 100%);
--webkit-background-clip: text;
--webkit-text-fill-color: transparent;
-filter: drop-shadow(0 2px 14px rgba(56, 189, 248, 0.18));
-}
-/* Anodized dark-titanium card surface with subtle 3D tilt transition /
+/* Anodized black-titanium executive card matching 8049_3.png /
 .anodized-card-wrap {
 perspective: 1100px;
 }
 .anodized-card {
 background:
-linear-gradient(135deg, rgba(255, 255, 255, 0.07) 0%, rgba(255, 255, 255, 0.01) 42%, rgba(0, 0, 0, 0.35) 100%),
-repeating-linear-gradient(90deg, rgba(255,255,255,0.018) 0px, rgba(255,255,255,0.018) 1px, transparent 1px, transparent 3px),
-linear-gradient(160deg, #1E242E 0%, #12161D 52%, #0A0D12 100%);
-border: 1px solid rgba(203, 213, 225, 0.22);
+linear-gradient(135deg, rgba(255, 255, 255, 0.09) 0%, rgba(255, 255, 255, 0.01) 42%, rgba(0, 0, 0, 0.45) 100%),
+repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.02) 0px, rgba(255, 255, 255, 0.02) 1px, transparent 1px, transparent 3px),
+linear-gradient(155deg, #232832 0%, #141820 52%, #0B0E13 100%);
+border: 1px solid rgba(148, 163, 184, 0.28);
 box-shadow:
-0 30px 60px -20px rgba(0, 0, 0, 0.95),
-0 0 0 1px rgba(15, 23, 42, 0.9),
-inset 0 1px 1px rgba(255, 255, 255, 0.22),
-inset 0 -2px 6px rgba(0, 0, 0, 0.75);
+0 28px 54px -18px rgba(15, 23, 42, 0.38),
+inset 0 1px 1px rgba(255, 255, 255, 0.24),
+inset 0 -2px 6px rgba(0, 0, 0, 0.78);
 transform-style: preserve-3d;
 transition: transform 0.18s ease-out, box-shadow 0.25s ease;
 }
-/* Active filter tab state /
-.filter-tab.is-active {
-background: linear-gradient(135deg, #38BDF8, #0EA5E9);
-border-color: #38BDF8;
-color: #05080F;
-box-shadow: 0 0 20px rgba(56, 189, 248, 0.32);
+/* Metallic silver gradient text for anodized card & crest wordmark /
+.silver-foil-text {
+background: linear-gradient(180deg, #FFFFFF 0%, #E2E8F0 48%, #94A3B8 100%);
+-webkit-background-clip: text;
+-webkit-text-fill-color: transparent;
 }
-/* Subtle pulse on orbital solar core /
+/* Active filter tab pill /
+.filter-tab.is-active {
+background: linear-gradient(135deg, #0284C7, #2563EB);
+border-color: #0284C7;
+color: #FFFFFF;
+box-shadow: 0 8px 20px -6px rgba(2, 132, 199, 0.45);
+}
 @keyframes solarPulse {
-0%, 100% { opacity: 0.75; transform: scale(1); }
+0%, 100% { opacity: 0.72; transform: scale(1); }
 50% { opacity: 1; transform: scale(1.06); }
 }
 .solar-pulse {
@@ -127,57 +100,71 @@ transform-origin: center;
 }
 </style>
 </head>
-<body class="brushed-grain text-crisp antialiased selection:bg-aerocyan/25 selection:text-white">
-<!-- Shared SVG Gradient Definitions for Consistent Metallic Swept-Wing Emblem -->
+<body class="bg-white text-ink antialiased selection:bg-sky-100 selection:text-aeroblue">
+<!-- Shared SVG Gradient Definitions for Brushed Metallic Two-Piece Swept-Wing / Chevron Logo -->
 <svg width="0" height="0" class="hidden" aria-hidden="true">
 <defs>
-<linearGradient id="wingSilverTop" x1="0%" y1="100%" x2="100%" y2="0%">
-<stop offset="0%" stop-color="#94A3B8" />
-<stop offset="45%" stop-color="#F8FAFC" />
-<stop offset="75%" stop-color="#CBD5E1" />
-<stop offset="100%" stop-color="#FFFFFF" />
+<!-- Light-theme crisp brushed steel & aerospace slate gradient for header/hero mark -->
+<linearGradient id="wingMarkUpperLight" x1="0%" y1="100%" x2="100%" y2="0%">
+<stop offset="0%" stop-color="#334155" />
+<stop offset="45%" stop-color="#0F172A" />
+<stop offset="78%" stop-color="#475569" />
+<stop offset="100%" stop-color="#0284C7" />
 </linearGradient>
-<linearGradient id="wingSilverBottom" x1="0%" y1="0%" x2="100%" y2="100%">
+<linearGradient id="wingMarkLowerLight" x1="0%" y1="0%" x2="100%" y2="100%">
+<stop offset="0%" stop-color="#64748B" />
+<stop offset="55%" stop-color="#1E293B" />
+<stop offset="100%" stop-color="#0F172A" />
+</linearGradient>
+<!-- Bright brushed titanium/silver gradient for dark crest & anodized card -->
+<linearGradient id="wingSilverBright" x1="0%" y1="100%" x2="100%" y2="0%">
+<stop offset="0%" stop-color="#94A3B8" />
+<stop offset="42%" stop-color="#FFFFFF" />
+<stop offset="72%" stop-color="#CBD5E1" />
+<stop offset="100%" stop-color="#F8FAFC" />
+</linearGradient>
+<linearGradient id="wingSilverShadow" x1="0%" y1="0%" x2="100%" y2="100%">
 <stop offset="0%" stop-color="#E2E8F0" />
 <stop offset="55%" stop-color="#94A3B8" />
 <stop offset="100%" stop-color="#475569" />
 </linearGradient>
 </defs>
 </svg>
-<!-- Sticky Glassmorphic Top Navigation Bar -->
-<header class="sticky top-0 z-40 border-b border-aerocyan/15 bg-obsidian/85 backdrop-blur-md">
+<!-- Sticky Top Navigation Bar with Top-Left LARIUMX Brand Lockup -->
+<header class="sticky top-0 z-40 border-b border-slate-200/90 bg-white/95 backdrop-blur-md">
 <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
-<!-- Left Brand Lockup: Two-Piece Metallic Swept-Wing Emblem + Wordmark -->
-<a href="#top" class="group flex items-center gap-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-aerocyan/50">
-<span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-aerocyan/25 bg-slatevoid/90 shadow-inner transition group-hover:border-aerocyan/60">
-<!-- Bespoke Two-Piece Swept-Wing / Chevron Emblem matching 12455.png & 8049_3.png -->
-<svg class="h-6 w-6" viewBox="0 0 64 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-<!-- Upper Swept Delta Blade -->
-<path d="M5 31.5L60 7.5L32.5 24.5L23.5 26.8L5 31.5Z" fill="url(#wingSilverTop)" />
-<!-- Lower Swept Chevron Under-Wing -->
-<path d="M23.5 28.4L56.5 11.2L35.2 31.2L40.8 40.5L23.5 28.4Z" fill="url(#wingSilverBottom)" />
+<!-- Top-Left Brand Lockup: Exact Two-Piece Swept-Wing/Chevron Logo + LARIUMX Wordmark -->
+<a href="#top" class="group flex items-center gap-3.5 rounded-xl focus:outline-none focus:ring-2 focus:ring-aeroblue/40">
+<!-- Crisp Two-Piece Swept-Wing / Chevron Logo Icon -->
+<span class="flex h-10 w-12 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-softslate shadow-sm transition group-hover:border-aeroblue/50 group-hover:bg-sky-50/50">
+<svg class="h-7 w-9" viewBox="0 0 120 82" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<!-- Upper Long Swept Delta Wing Blade -->
+<path d="M6 52L114 10L62 41L44 45.5L6 52Z" fill="url(#wingMarkUpperLight)" />
+<!-- Lower Angled Chevron Under-Wing -->
+<path d="M44 48.5L108 16L65 54L76 72L44 48.5Z" fill="url(#wingMarkLowerLight)" />
 </svg>
 </span>
+<!-- Wide-Tracked LARIUMX Wordmark & AEROSPACE INNOVATION Subtitle -->
 <span class="flex flex-col leading-none">
-<span class="font-display text-sm font-bold tracking-[0.22em] text-crisp sm:text-base">LARIUMX</span>
-<span class="mt-1 font-mono text-[9.5px] font-medium tracking-[0.24em] text-slate-300">AEROSPACE INNOVATION</span>
+<span class="font-display text-base font-bold tracking-[0.26em] text-ink sm:text-lg">LARIUMX</span>
+<span class="mt-1 font-mono text-[9.5px] font-semibold tracking-[0.25em] text-mutedink">AEROSPACE INNOVATION</span>
 </span>
 </a>
-<!-- Desktop Anchor Links -->
+<!-- Clean Right-Aligned Navigation Links -->
 <nav aria-label="Primary Navigation" class="hidden items-center gap-7 md:flex">
-<a href="#aurora-i" class="font-mono text-xs font-medium uppercase tracking-[0.18em] text-slate-200 transition hover:text-aerocyan">Aurora-I</a>
-<a href="#brand-crest" class="font-mono text-xs font-medium uppercase tracking-[0.18em] text-slate-200 transition hover:text-aerocyan">Brand Crest</a>
-<a href="#news-products" class="font-mono text-xs font-medium uppercase tracking-[0.18em] text-slate-200 transition hover:text-aerocyan">News &amp; Products</a>
-<a href="#contact" class="font-mono text-xs font-medium uppercase tracking-[0.18em] text-slate-200 transition hover:text-aerocyan">Contact</a>
+<a href="#aurora-i" class="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-mutedink transition hover:text-aeroblue">Aurora-I</a>
+<a href="#brand-card" class="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-mutedink transition hover:text-aeroblue">Brand &amp; Card</a>
+<a href="#news-products" class="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-mutedink transition hover:text-aeroblue">News &amp; Products</a>
+<a href="#contact" class="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-mutedink transition hover:text-aeroblue">Contact</a>
 </nav>
-<!-- Mobile Menu Toggle -->
+<!-- Mobile Navigation Toggle -->
 <button
 id="mobileMenuBtn"
 type="button"
 aria-expanded="false"
 aria-controls="mobileNav"
 aria-label="Toggle navigation menu"
-class="inline-flex items-center justify-center rounded-lg border border-aerocyan/25 bg-slatevoid p-2.5 text-crisp transition hover:border-aerocyan md:hidden"
+class="inline-flex items-center justify-center rounded-xl border border-slate-200 bg-softslate p-2.5 text-ink transition hover:border-aeroblue md:hidden"
 >
 <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
 <line x1="3" y1="6" x2="21" y2="6" />
@@ -186,27 +173,27 @@ class="inline-flex items-center justify-center rounded-lg border border-aerocyan
 </svg>
 </button>
 </div>
-<!-- Mobile Navigation Drawer -->
-<nav id="mobileNav" aria-label="Mobile Navigation" class="hidden border-t border-aerocyan/15 bg-slatevoid/95 px-4 py-3 backdrop-blur-md md:hidden">
+<!-- Mobile Dropdown Menu -->
+<nav id="mobileNav" aria-label="Mobile Navigation" class="hidden border-t border-slate-200 bg-white px-4 py-3 md:hidden">
 <div class="flex flex-col space-y-1">
-<a href="#aurora-i" class="mobile-link rounded-lg px-3 py-2.5 font-mono text-xs uppercase tracking-[0.18em] text-crisp hover:bg-steelplate hover:text-aerocyan">Aurora-I</a>
-<a href="#brand-crest" class="mobile-link rounded-lg px-3 py-2.5 font-mono text-xs uppercase tracking-[0.18em] text-crisp hover:bg-steelplate hover:text-aerocyan">Brand Crest</a>
-<a href="#news-products" class="mobile-link rounded-lg px-3 py-2.5 font-mono text-xs uppercase tracking-[0.18em] text-crisp hover:bg-steelplate hover:text-aerocyan">News &amp; Products</a>
-<a href="#contact" class="mobile-link rounded-lg px-3 py-2.5 font-mono text-xs uppercase tracking-[0.18em] text-crisp hover:bg-steelplate hover:text-aerocyan">Contact</a>
+<a href="#aurora-i" class="mobile-link rounded-lg px-3 py-2.5 font-mono text-xs font-semibold uppercase tracking-[0.16em] text-ink hover:bg-softslate hover:text-aeroblue">Aurora-I</a>
+<a href="#brand-card" class="mobile-link rounded-lg px-3 py-2.5 font-mono text-xs font-semibold uppercase tracking-[0.16em] text-ink hover:bg-softslate hover:text-aeroblue">Brand &amp; Card</a>
+<a href="#news-products" class="mobile-link rounded-lg px-3 py-2.5 font-mono text-xs font-semibold uppercase tracking-[0.16em] text-ink hover:bg-softslate hover:text-aeroblue">News &amp; Products</a>
+<a href="#contact" class="mobile-link rounded-lg px-3 py-2.5 font-mono text-xs font-semibold uppercase tracking-[0.16em] text-ink hover:bg-softslate hover:text-aeroblue">Contact</a>
 </div>
 </nav>
 </header>
 <main id="top">
-<!-- Hero Section with Centered Interactive Solar System & Elliptical Orbital Ring Outline -->
-<section class="relative overflow-hidden border-b border-aerocyan/15 py-16 sm:py-24 lg:py-28">
-<!-- Centered Solar Core & Concentric Tilted Elliptical Orbital Outline Graphic + Animated Canvas Nodes -->
+<!-- Hero Section: Minimalist White Canvas with Centered Solar System Orbital Rings & Planet Dots -->
+<section class="hero-canvas-bg relative overflow-hidden border-b border-slate-200 py-16 sm:py-24 lg:py-28">
+<!-- Centered Solar System Outline Graphic (Sun Core + Tilted Elliptical Orbits + Planet Dots) -->
 <div aria-hidden="true" class="pointer-events-none absolute inset-0 flex items-center justify-center">
-<!-- Warm/Cyan Ambient Solar Core Glow -->
+<!-- Warm Solar Core Halo -->
 <div
-class="solar-pulse absolute left-1/2 top-[38%] h-56 w-56 -translate-x-1/2 -translate-y-1/2 rounded-full blur-3xl sm:h-72 sm:w-72"
-style="background: radial-gradient(circle, rgba(246, 189, 96, 0.24) 0%, rgba(56, 189, 248, 0.16) 46%, transparent 74%);"
+class="solar-pulse absolute left-1/2 top-[35%] h-52 w-52 -translate-x-1/2 -translate-y-1/2 rounded-full blur-3xl sm:h-68 sm:w-68"
+style="background: radial-gradient(circle, rgba(245, 158, 11, 0.16) 0%, rgba(2, 132, 199, 0.10) 48%, transparent 74%);"
 ></div>
-<!-- Precision SVG Tilted Concentric Orbital Rings -->
+<!-- Crisp Tilted Concentric Elliptical Orbital Rings SVG -->
 <svg
 class="h-[460px] w-[920px] max-w-none sm:h-[580px] sm:w-[1180px] lg:h-[650px] lg:w-[1340px]"
 viewBox="0 0 1200 620"
@@ -214,300 +201,256 @@ fill="none"
 xmlns="http://www.w3.org/2000/svg"
 >
 <defs>
-<radialGradient id="heroSolarCore" cx="50%" cy="50%" r="50%">
-<stop offset="0%" stop-color="#FFF5D6" stop-opacity="0.65" />
-<stop offset="38%" stop-color="#F6BD60" stop-opacity="0.24" />
-<stop offset="72%" stop-color="#38BDF8" stop-opacity="0.08" />
-<stop offset="100%" stop-color="#05080F" stop-opacity="0" />
+<radialGradient id="sunCoreLight" cx="50%" cy="50%" r="50%">
+<stop offset="0%" stop-color="#F59E0B" stop-opacity="0.34" />
+<stop offset="45%" stop-color="#0284C7" stop-opacity="0.11" />
+<stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
 </radialGradient>
 </defs>
-<!-- Central Solar Core Disc -->
-<circle cx="600" cy="272" r="105" fill="url(#heroSolarCore)" />
-<circle cx="600" cy="272" r="10" fill="#F6BD60" fill-opacity="0.32" />
-<circle cx="600" cy="272" r="3.5" fill="#FFFFFF" fill-opacity="0.75" />
+<!-- Central Sun Core -->
+<circle cx="600" cy="255" r="88" fill="url(#sunCoreLight)" />
+<circle cx="600" cy="255" r="8" fill="#F59E0B" fill-opacity="0.28" />
+<circle cx="600" cy="255" r="3" fill="#0284C7" fill-opacity="0.55" />
 <!-- Outer Tilted Elliptical Orbit -->
-<g transform="translate(600 272) rotate(-13)">
-<ellipse cx="0" cy="0" rx="560" ry="210" stroke="#38BDF8" stroke-opacity="0.22" stroke-width="1" />
-<ellipse cx="0" cy="0" rx="560" ry="210" stroke="#0EA5E9" stroke-opacity="0.26" stroke-width="1" stroke-dasharray="4 10" />
+<g transform="translate(600 255) rotate(-13)">
+<ellipse cx="0" cy="0" rx="560" ry="205" stroke="#94A3B8" stroke-opacity="0.34" stroke-width="1" />
+<ellipse cx="0" cy="0" rx="560" ry="205" stroke="#0284C7" stroke-opacity="0.22" stroke-width="1" stroke-dasharray="4 10" />
 </g>
 <!-- Third Tilted Elliptical Orbit -->
-<g transform="translate(600 272) rotate(-13)">
-<ellipse cx="0" cy="0" rx="430" ry="162" stroke="#38BDF8" stroke-opacity="0.28" stroke-width="1" />
+<g transform="translate(600 255) rotate(-13)">
+<ellipse cx="0" cy="0" rx="430" ry="158" stroke="#64748B" stroke-opacity="0.28" stroke-width="1" />
 </g>
 <!-- Second Tilted Elliptical Orbit -->
-<g transform="translate(600 272) rotate(-13)">
-<ellipse cx="0" cy="0" rx="305" ry="114" stroke="#0EA5E9" stroke-opacity="0.32" stroke-width="1" />
+<g transform="translate(600 255) rotate(-13)">
+<ellipse cx="0" cy="0" rx="305" ry="112" stroke="#0284C7" stroke-opacity="0.28" stroke-width="1" />
 </g>
 <!-- Innermost Tilted Elliptical Orbit -->
-<g transform="translate(600 272) rotate(-13)">
-<ellipse cx="0" cy="0" rx="190" ry="72" stroke="#38BDF8" stroke-opacity="0.35" stroke-width="1" stroke-dasharray="2 6" />
+<g transform="translate(600 255) rotate(-13)">
+<ellipse cx="0" cy="0" rx="190" ry="70" stroke="#0284C7" stroke-opacity="0.32" stroke-width="1" stroke-dasharray="2 6" />
 </g>
 </svg>
-<!-- Lightweight Responsive Canvas Layer for Subtle Orbiting Planet Nodes & Star Dust -->
+<!-- Lightweight Responsive Canvas Layer for Subtle Orbiting Planet Dots -->
 <canvas id="orbitalHeroCanvas" class="absolute inset-0 h-full w-full"></canvas>
 </div>
 <!-- Centered Hero Content -->
 <div class="relative z-10 mx-auto max-w-5xl px-4 text-center sm:px-6 lg:px-8">
-<!-- Top Pill Badge Highlighted in Aerospace Blue -->
-<div class="inline-flex items-center gap-2 rounded-full border border-aerocyan/45 bg-slatevoid/85 px-4 py-1.5 font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-aerocyan shadow-[0_0_24px_rgba(56,189,248,0.18)] backdrop-blur-sm">
-<span class="h-1.5 w-1.5 rounded-full bg-aerocyan"></span>
+<!-- Top Pill Badge Highlighted in Electric Aerospace Blue -->
+<div class="inline-flex items-center gap-2 rounded-full border border-aeroblue/35 bg-sky-50/90 px-4 py-1.5 font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-aeroblue shadow-sm backdrop-blur-sm">
+<span class="h-1.5 w-1.5 rounded-full bg-aeroblue"></span>
 ALBERTA, CANADA · AEROSPACE
 </div>
-<!-- Centered Metallic Swept-Wing Emblem -->
-<div class="mx-auto mt-7 flex h-16 w-20 items-center justify-center rounded-2xl border border-aerocyan/30 bg-slatevoid/80 shadow-[0_12px_32px_rgba(0,0,0,0.75)] backdrop-blur-sm">
-<svg class="h-10 w-14" viewBox="0 0 64 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-<path d="M5 31.5L60 7.5L32.5 24.5L23.5 26.8L5 31.5Z" fill="url(#wingSilverTop)" />
-<path d="M23.5 28.4L56.5 11.2L35.2 31.2L40.8 40.5L23.5 28.4Z" fill="url(#wingSilverBottom)" />
+<!-- Centered LariumX Swept-Wing / Chevron Logo Mark -->
+<div class="mx-auto mt-7 flex h-20 w-28 items-center justify-center rounded-2xl border border-slate-200/90 bg-white/90 shadow-[0_14px_34px_-12px_rgba(15,23,42,0.12)] backdrop-blur-sm">
+<svg class="h-14 w-20" viewBox="0 0 120 82" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<path d="M6 52L114 10L62 41L44 45.5L6 52Z" fill="url(#wingMarkUpperLight)" />
+<path d="M44 48.5L108 16L65 54L76 72L44 48.5Z" fill="url(#wingMarkLowerLight)" />
 </svg>
 </div>
-<!-- Bold Wide-Tracked Metallic LARIUMX Wordmark -->
-<h1 class="metallic-wordmark mt-5 font-display text-4xl font-bold tracking-[0.26em] sm:text-6xl lg:text-7xl">
+<!-- Bold Wide-Tracked LARIUMX Wordmark -->
+<h1 class="mt-6 font-display text-4xl font-bold tracking-[0.28em] text-ink sm:text-6xl lg:text-7xl">
 LARIUMX
 </h1>
-<!-- Subtitle in Crisp White -->
-<p class="mt-2.5 font-mono text-xs font-medium uppercase tracking-[0.32em] text-crisp sm:text-sm">
+<!-- Subtitle -->
+<p class="mt-2.5 font-mono text-xs font-semibold uppercase tracking-[0.34em] text-mutedink sm:text-sm">
 AEROSPACE INNOVATION
 </p>
-<!-- Blue-Highlighted Tagline -->
-<p class="mt-3 font-mono text-xs font-semibold uppercase tracking-[0.26em] text-aerocyan sm:text-sm">
+<!-- Blue-Highlighted Brand Tagline -->
+<p class="mt-3 font-mono text-xs font-bold uppercase tracking-[0.26em] text-aeroblue sm:text-sm">
 DESIGN. ENGINEER. ELEVATE.
 </p>
-<!-- Crisp White Overview Statement -->
-<p class="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-crisp/95 sm:text-lg">
+<!-- TRL 3 Mission Overview Statement -->
+<p class="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-mutedink sm:text-lg">
 TRL 3 navigation engineering for Canadian defense and commercial aerial platforms operating in GPS/GNSS-denied or spoofed northern zones—built in Alberta, Canada.
 </p>
 <!-- Primary & Secondary CTA Buttons -->
 <div class="mt-8 flex flex-wrap items-center justify-center gap-4">
 <a
 href="#aurora-i"
-class="rounded-xl bg-gradient-to-r from-aerocyan to-aeroblue px-6 py-3.5 font-mono text-xs font-semibold uppercase tracking-[0.18em] text-obsidian shadow-[0_0_28px_rgba(56,189,248,0.32)] transition hover:brightness-110"
+class="rounded-xl bg-gradient-to-r from-aeroblue to-electricblue px-6 py-3.5 font-mono text-xs font-semibold uppercase tracking-[0.18em] text-white shadow-[0_12px_26px_-8px_rgba(2,132,199,0.55)] transition hover:brightness-110"
 >
 Explore Aurora-I
 </a>
 <a
-href="#news-products"
-class="rounded-xl border border-aerocyan/35 bg-slatevoid/90 px-6 py-3.5 font-mono text-xs font-semibold uppercase tracking-[0.18em] text-crisp backdrop-blur-sm transition hover:border-aerocyan hover:text-aerocyan"
+href="#brand-card"
+class="rounded-xl border border-slate-300 bg-white px-6 py-3.5 font-mono text-xs font-semibold uppercase tracking-[0.18em] text-ink shadow-sm transition hover:border-aeroblue hover:text-aeroblue"
 >
-News &amp; Products
+Brand &amp; Credential
 </a>
 </div>
-<!-- Three-Column Executive Summary Strip -->
+<!-- Three-Column Summary Strip with Blue Highlight Headers -->
 <div class="mt-14 grid gap-4 text-left sm:grid-cols-3">
-<div class="aerospace-panel rounded-2xl p-5 sm:p-6">
-<p class="font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-aerocyan">BRAND IDENTITY</p>
-<p class="mt-2 font-display text-base font-semibold text-crisp sm:text-lg">LariumX Aerospace Innovation</p>
-<p class="mt-1 font-mono text-xs font-medium tracking-wider text-slate-300">Design. Engineer. Elevate.</p>
+<div class="minimal-card rounded-2xl p-5 sm:p-6">
+<p class="font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-aeroblue">BRAND IDENTITY</p>
+<p class="mt-2 font-display text-base font-bold text-ink sm:text-lg">LariumX Aerospace Innovation</p>
+<p class="mt-1 font-mono text-xs font-medium tracking-wider text-mutedink">Design. Engineer. Elevate.</p>
 </div>
-<div class="aerospace-panel rounded-2xl p-5 sm:p-6">
-<p class="font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-aerocyan">FLAGSHIP</p>
-<p class="mt-2 font-display text-base font-semibold text-crisp sm:text-lg">Aurora-I Navigation</p>
-<p class="mt-1 text-sm text-slate-300">GNSS-Denied &amp; Spoofed Zones</p>
+<div class="minimal-card rounded-2xl p-5 sm:p-6">
+<p class="font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-aeroblue">FLAGSHIP</p>
+<p class="mt-2 font-display text-base font-bold text-ink sm:text-lg">Aurora-I Navigation</p>
+<p class="mt-1 text-sm text-mutedink">GNSS-Denied &amp; Spoofed Zones</p>
 </div>
-<div class="aerospace-panel rounded-2xl p-5 sm:p-6">
-<p class="font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-aerocyan">OPERATIONAL SCOPE</p>
-<p class="mt-2 font-display text-base font-semibold text-crisp sm:text-lg">Defense &amp; Commercial</p>
-<p class="mt-1 text-sm text-slate-300">Northern Aerial Platforms</p>
+<div class="minimal-card rounded-2xl p-5 sm:p-6">
+<p class="font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-aeroblue">OPERATIONAL SCOPE</p>
+<p class="mt-2 font-display text-base font-bold text-ink sm:text-lg">Defense &amp; Commercial</p>
+<p class="mt-1 text-sm text-mutedink">Northern Aerial Platforms</p>
 </div>
 </div>
 </div>
 </section>
-<!-- Aurora-I (TRL 3) Platform Architecture Section -->
-<section id="aurora-i" class="border-b border-aerocyan/15 py-16 sm:py-24">
+<!-- Faithful Circular Mission Crest & Anodized Executive Credential Card Showcase (12455.png & 8049_3.png) -->
+<section id="brand-card" class="border-b border-slate-200 bg-softslate py-16 sm:py-24">
 <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
 <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
 <div class="max-w-3xl">
-<p class="font-mono text-xs font-semibold uppercase tracking-[0.22em] text-aerocyan">Resilient Positioning, Navigation &amp; Timing</p>
-<h2 class="mt-2 font-display text-3xl font-bold tracking-tight text-crisp sm:text-4xl">Aurora-I · TRL 3 Architecture</h2>
-<p class="mt-3 text-base leading-relaxed text-slate-200">
-Engineered in Alberta for high-latitude Canadian missions where satellite constellations face atmospheric scintillation, signal jamming, or deliberate spoofing.
+<p class="font-mono text-xs font-bold uppercase tracking-[0.22em] text-aeroblue">Corporate Emblem &amp; Identity</p>
+<h2 class="mt-2 font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl">Mission Crest &amp; Executive Card</h2>
+<p class="mt-3 text-base leading-relaxed text-mutedink">
+Official LariumX Aerospace Innovation insignia featuring Canadian multi-domain flight operations, northern orbital horizon telemetry, and precision anodized titanium craftsmanship.
 </p>
 </div>
-<span class="inline-flex w-fit items-center gap-2 rounded-lg border border-aerocyan/40 bg-aerocyan/10 px-3.5 py-1.5 font-mono text-xs font-semibold uppercase tracking-wider text-aerocyan">
-<span class="h-1.5 w-1.5 rounded-full bg-aerocyan"></span>
-TRL 3 · High-Latitude PNT
+<span class="inline-flex w-fit items-center gap-2 rounded-full border border-aeroblue/30 bg-white px-3.5 py-1.5 font-mono text-xs font-semibold uppercase tracking-wider text-aeroblue shadow-sm">
+<span class="h-1.5 w-1.5 rounded-full bg-aeroblue"></span>
+Official Insignia
 </span>
 </div>
-<!-- 3-Card Architecture Grid -->
-<div class="mt-10 grid gap-6 md:grid-cols-3">
-<article class="aerospace-panel rounded-2xl p-6 sm:p-7">
-<div class="flex items-center justify-between">
-<span class="font-mono text-xs font-semibold uppercase tracking-wider text-aerocyan">01 / Continuity</span>
-<svg class="h-5 w-5 text-aerocyan/80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
-<circle cx="12" cy="12" r="9" />
-<path d="M12 3v3M12 18v3M3 12h3M18 12h3" />
-<circle cx="12" cy="12" r="2.5" />
-</svg>
-</div>
-<h3 class="mt-4 font-display text-xl font-semibold text-crisp">GNSS-Denied Resilience</h3>
-<p class="mt-2.5 text-sm leading-relaxed text-slate-300">
-Multi-sensor inertial fusion paired with celestial and terrain-referenced navigation maintains bounded position accuracy without external satellite lock.
-</p>
-</article>
-<article class="aerospace-panel rounded-2xl p-6 sm:p-7">
-<div class="flex items-center justify-between">
-<span class="font-mono text-xs font-semibold uppercase tracking-wider text-aerocyan">02 / Protection</span>
-<svg class="h-5 w-5 text-aerocyan/80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
-<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-<path d="M9 12l2 2 4-4" />
-</svg>
-</div>
-<h3 class="mt-4 font-display text-xl font-semibold text-crisp">Anti-Spoofing Integrity</h3>
-<p class="mt-2.5 text-sm leading-relaxed text-slate-300">
-Real-time RF and kinematic anomaly detection isolates counterfeit ephemeris data and executes autonomous fallback across contested northern airspace.
-</p>
-</article>
-<article class="aerospace-panel rounded-2xl p-6 sm:p-7">
-<div class="flex items-center justify-between">
-<span class="font-mono text-xs font-semibold uppercase tracking-wider text-aerocyan">03 / Integration</span>
-<svg class="h-5 w-5 text-aerocyan/80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
-<path d="M12 2L2 7l10 5 10-5-10-5z" />
-<path d="M2 17l10 5 10-5" />
-<path d="M2 12l10 5 10-5" />
-</svg>
-</div>
-<h3 class="mt-4 font-display text-xl font-semibold text-crisp">Northern Aerial Integration</h3>
-<p class="mt-2.5 text-sm leading-relaxed text-slate-300">
-Modular, low-SWaP (Size, Weight, and Power) avionics architecture tailored for Canadian fixed-wing, rotorcraft, and long-endurance unmanned platforms.
-</p>
-</article>
-</div>
-</div>
-</section>
-<!-- Brand Identity & Mission Crest Showcase (Translating 12455.png & 8049_3.png into Scalable Interactive Graphics) -->
-<section id="brand-crest" class="border-b border-aerocyan/15 py-16 sm:py-24">
-<div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-<div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-<div class="max-w-3xl">
-<p class="font-mono text-xs font-semibold uppercase tracking-[0.22em] text-aerocyan">Corporate Identity &amp; Insignia</p>
-<h2 class="mt-2 font-display text-3xl font-bold tracking-tight text-crisp sm:text-4xl">Mission Crest &amp; Executive Credential</h2>
-<p class="mt-3 text-base leading-relaxed text-slate-200">
-Unified aerospace insignia representing Canadian multi-domain flight operations, precision orbital engineering, and anodized titanium craftsmanship.
-</p>
-</div>
-<!-- Optional Interactive View Mode Toggle -->
-<div class="inline-flex rounded-xl border border-aerocyan/25 bg-slatevoid p-1">
-<button
-type="button"
-id="crestModeVector"
-class="rounded-lg bg-aerocyan px-3 py-1.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-obsidian transition"
->
-Interactive Vector
-</button>
-<button
-type="button"
-id="crestModeInspect"
-class="rounded-lg px-3 py-1.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-300 transition hover:text-crisp"
->
-Highlight Emblem
-</button>
-</div>
-</div>
 <div class="mt-12 grid items-center gap-10 lg:grid-cols-2 lg:gap-12">
-<!-- Left / Primary Visual: LARIUMX Orbital Mission Crest (12455.png aesthetic in pure inline SVG) -->
-<div class="aerospace-panel relative flex flex-col items-center justify-center rounded-3xl p-6 sm:p-10">
-<div class="w-full max-w-[440px]">
-<svg id="missionCrestSvg" class="h-auto w-full drop-shadow-[0_20px_45px_rgba(14,165,233,0.28)] transition-transform duration-500" viewBox="0 0 600 600" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="LariumX Aerospace Innovation Circular Mission Crest">
+<!-- Left Column: Faithful Circular LariumX Orbital Mission Crest (12455.png) -->
+<div class="minimal-card flex flex-col items-center justify-center rounded-3xl p-6 sm:p-10">
+<div class="relative w-full max-w-[440px]">
+<!-- Optional local asset hook if user places 12455.png in repo, seamlessly falling back to high-detail inline SVG crest -->
+<img
+src="12455.png"
+alt="LariumX Aerospace Innovation Circular Mission Crest"
+class="hidden h-auto w-full rounded-full shadow-[0_24px_48px_-14px_rgba(15,23,42,0.35)]"
+onload="this.classList.remove('hidden'); document.getElementById('faithfulCrestSvg').classList.add('hidden');"
+onerror="this.remove();"
+/>
+<!-- Faithful High-Detail Inline SVG Recreation of 12455.png -->
+<svg
+id="faithfulCrestSvg"
+class="h-auto w-full drop-shadow-[0_22px_42px_rgba(15,23,42,0.28)]"
+viewBox="0 0 600 600"
+fill="none"
+xmlns="http://www.w3.org/2000/svg"
+role="img"
+aria-label="LariumX Aerospace Innovation Circular Mission Crest"
+>
 <defs>
-<!-- Outer Metallic Brushed Steel Bezel -->
-<linearGradient id="bezelMetal" x1="10%" y1="0%" x2="90%" y2="100%">
+<!-- Brushed Steel Double-Ring Bezel Gradient -->
+<linearGradient id="crestSteelOuter" x1="8%" y1="6%" x2="92%" y2="94%">
 <stop offset="0%" stop-color="#F8FAFC" />
 <stop offset="22%" stop-color="#64748B" />
-<stop offset="50%" stop-color="#E2E8F0" />
-<stop offset="78%" stop-color="#334155" />
+<stop offset="48%" stop-color="#E2E8F0" />
+<stop offset="76%" stop-color="#334155" />
 <stop offset="100%" stop-color="#CBD5E1" />
 </linearGradient>
+<linearGradient id="crestSteelInner" x1="90%" y1="10%" x2="10%" y2="90%">
+<stop offset="0%" stop-color="#38BDF8" />
+<stop offset="35%" stop-color="#94A3B8" />
+<stop offset="70%" stop-color="#F8FAFC" />
+<stop offset="100%" stop-color="#0284C7" />
+</linearGradient>
 <!-- Electric Blue Rim Flare Glow -->
-<radialGradient id="rimBlueGlow" cx="50%" cy="50%" r="50%">
+<radialGradient id="crestBlueFlare" cx="50%" cy="50%" r="50%">
 <stop offset="86%" stop-color="#0EA5E9" stop-opacity="0" />
-<stop offset="94%" stop-color="#38BDF8" stop-opacity="0.65" />
-<stop offset="98%" stop-color="#FFFFFF" stop-opacity="0.9" />
-<stop offset="100%" stop-color="#1D4ED8" stop-opacity="0" />
+<stop offset="94%" stop-color="#38BDF8" stop-opacity="0.7" />
+<stop offset="97.5%" stop-color="#FFFFFF" stop-opacity="0.95" />
+<stop offset="100%" stop-color="#2563EB" stop-opacity="0" />
 </radialGradient>
-<!-- Deep Orbital Space Interior -->
-<radialGradient id="crestSpaceBg" cx="50%" cy="38%" r="62%">
-<stop offset="0%" stop-color="#0F2342" />
-<stop offset="58%" stop-color="#070E1B" />
-<stop offset="100%" stop-color="#03060C" />
+<!-- Deep Starry Night-Blue Aerospace Interior -->
+<radialGradient id="crestDeepSpace" cx="50%" cy="36%" r="64%">
+<stop offset="0%" stop-color="#0E294B" />
+<stop offset="56%" stop-color="#061224" />
+<stop offset="100%" stop-color="#02060D" />
 </radialGradient>
-<!-- Earth Horizon Glow -->
-<radialGradient id="earthHorizonGlow" cx="50%" cy="100%" r="58%">
-<stop offset="0%" stop-color="#7DD3FC" stop-opacity="0.95" />
-<stop offset="28%" stop-color="#0284C7" stop-opacity="0.55" />
-<stop offset="65%" stop-color="#0C4A6E" stop-opacity="0.18" />
-<stop offset="100%" stop-color="#05080F" stop-opacity="0" />
+<!-- Glowing Northern Earth Horizon -->
+<radialGradient id="crestEarthArcGlow" cx="50%" cy="100%" r="58%">
+<stop offset="0%" stop-color="#BAE6FD" stop-opacity="0.98" />
+<stop offset="25%" stop-color="#0284C7" stop-opacity="0.65" />
+<stop offset="60%" stop-color="#0C4A6E" stop-opacity="0.25" />
+<stop offset="100%" stop-color="#02060D" stop-opacity="0" />
 </radialGradient>
 <!-- Clip Interior Circle -->
-<clipPath id="crestInnerClip">
-<circle cx="300" cy="300" r="270" />
+<clipPath id="crestCircleMask">
+<circle cx="300" cy="300" r="268" />
 </clipPath>
 </defs>
-<!-- Outer Electric Rim Flare -->
-<circle cx="300" cy="300" r="296" fill="url(#rimBlueGlow)" />
-<!-- Brushed Metallic Bezel Ring -->
-<circle cx="300" cy="300" r="286" stroke="url(#bezelMetal)" stroke-width="14" />
-<circle cx="300" cy="300" r="277" stroke="#38BDF8" stroke-opacity="0.65" stroke-width="1.5" />
-<!-- Interior Space Scene -->
-<g clip-path="url(#crestInnerClip)">
-<circle cx="300" cy="300" r="270" fill="url(#crestSpaceBg)" />
-<!-- Subtle Telemetry Grid Arcs -->
-<circle cx="300" cy="300" r="228" stroke="#38BDF8" stroke-opacity="0.14" stroke-width="1" stroke-dasharray="4 8" />
-<circle cx="300" cy="300" r="175" stroke="#38BDF8" stroke-opacity="0.12" stroke-width="1" />
-<line x1="300" y1="30" x2="300" y2="120" stroke="#38BDF8" stroke-opacity="0.22" stroke-width="1" />
-<line x1="120" y1="85" x2="155" y2="125" stroke="#38BDF8" stroke-opacity="0.2" stroke-width="1" />
-<line x1="480" y1="85" x2="445" y2="125" stroke="#38BDF8" stroke-opacity="0.2" stroke-width="1" />
-<!-- Starfield Specks -->
-<g fill="#E2E8F0" fill-opacity="0.75">
-<circle cx="145" cy="135" r="1.4" />
-<circle cx="215" cy="95" r="1.1" />
-<circle cx="395" cy="105" r="1.5" />
-<circle cx="465" cy="155" r="1.2" />
-<circle cx="110" cy="240" r="1.3" />
-<circle cx="490" cy="250" r="1.4" />
-<circle cx="170" cy="395" r="1.1" />
-<circle cx="435" cy="390" r="1.2" />
+<!-- Outer Electric Blue Rim Flare -->
+<circle cx="300" cy="300" r="296" fill="url(#crestBlueFlare)" />
+<!-- Double Brushed Metallic Bezel Rings -->
+<circle cx="300" cy="300" r="287" stroke="url(#crestSteelOuter)" stroke-width="13" />
+<circle cx="300" cy="300" r="277" stroke="url(#crestSteelInner)" stroke-width="3" />
+<circle cx="300" cy="300" r="271" stroke="#38BDF8" stroke-opacity="0.75" stroke-width="1.5" />
+<!-- Interior Aerospace Scene -->
+<g clip-path="url(#crestCircleMask)">
+<circle cx="300" cy="300" r="268" fill="url(#crestDeepSpace)" />
+<!-- Orbital Radar Telemetry Grid Arcs at Top -->
+<circle cx="300" cy="300" r="236" stroke="#38BDF8" stroke-opacity="0.16" stroke-width="1" stroke-dasharray="4 8" />
+<circle cx="300" cy="300" r="192" stroke="#38BDF8" stroke-opacity="0.14" stroke-width="1" />
+<line x1="300" y1="32" x2="300" y2="112" stroke="#38BDF8" stroke-opacity="0.25" stroke-width="1" />
+<line x1="138" y1="78" x2="174" y2="122" stroke="#38BDF8" stroke-opacity="0.22" stroke-width="1" />
+<line x1="462" y1="78" x2="426" y2="122" stroke="#38BDF8" stroke-opacity="0.22" stroke-width="1" />
+<!-- Crisp Starfield Specks -->
+<g fill="#F8FAFC" fill-opacity="0.82">
+<circle cx="152" cy="128" r="1.4" />
+<circle cx="218" cy="92" r="1.1" />
+<circle cx="392" cy="96" r="1.5" />
+<circle cx="462" cy="146" r="1.2" />
+<circle cx="105" cy="236" r="1.3" />
+<circle cx="495" cy="242" r="1.4" />
+<circle cx="164" cy="396" r="1.1" />
+<circle cx="438" cy="392" r="1.2" />
 </g>
-<!-- Subtle Canadian Maple Leaf Watermark Behind Emblem -->
+<!-- Subtle Dark Metallic Canadian Maple Leaf Silhouette at Top Center -->
 <path
-d="M300 62L312 94L336 86L327 118L356 114L344 138L364 148L326 164L332 182L305 176L305 206H295L295 176L268 182L274 164L236 148L256 138L244 114L273 118L264 86L288 94L300 62Z"
+d="M300 48L313 84L340 75L329 111L362 106L348 133L370 145L328 163L335 184L305 177L305 212H295L295 177L265 184L272 163L230 145L252 133L238 106L271 111L260 75L287 84L300 48Z"
 fill="#94A3B8"
-fill-opacity="0.14"
+fill-opacity="0.16"
 />
-<!-- Diagonal Contrail / Flight Vector Beams -->
-<line x1="75" y1="230" x2="410" y2="112" stroke="#38BDF8" stroke-opacity="0.38" stroke-width="2" />
-<line x1="255" y1="265" x2="535" y2="148" stroke="#38BDF8" stroke-opacity="0.32" stroke-width="1.5" />
-<!-- Multi-Domain Platform Silhouettes (Tactical Jet, Orbital Satellite, Heavy Airlift, Rotorcraft) -->
-<!-- 1. Top-Left Tactical Fighter Silhouette -->
-<g transform="translate(105 128) rotate(-14)" fill="#CBD5E1" fill-opacity="0.88">
-<path d="M52 12L30 22L6 18L14 27L4 31L26 32L38 42L44 31L66 26L52 12Z" />
+<!-- Blue Aerodynamic Jet Contrail Beams Behind Emblem -->
+<line x1="56" y1="226" x2="412" y2="108" stroke="#38BDF8" stroke-opacity="0.48" stroke-width="2.5" />
+<line x1="258" y1="264" x2="544" y2="146" stroke="#7DD3FC" stroke-opacity="0.38" stroke-width="1.8" />
+<!-- 4 Multi-Domain Aerospace Platform Silhouettes Flanking the Emblem -->
+<!-- 1. Top-Left Tactical Fighter Jet -->
+<g transform="translate(88 118) rotate(-14)" fill="#CBD5E1" fill-opacity="0.92">
+<path d="M58 10L34 22L6 17L15 28L4 33L28 34L42 46L49 33L74 27L58 10Z" />
+<path d="M22 25L4 33" stroke="#7DD3FC" stroke-width="1.5" />
 </g>
-<!-- 2. Mid-Left Orbital Satellite Silhouette -->
-<g transform="translate(72 222) rotate(-24)" stroke="#94A3B8" stroke-width="1.4" fill="#1E293B">
-<rect x="26" y="10" width="14" height="20" rx="2" fill="#CBD5E1" />
-<rect x="2" y="13" width="20" height="14" rx="1" />
-<rect x="44" y="13" width="20" height="14" rx="1" />
+<!-- 2. Mid-Left Orbital Satellite with Solar Array Wings -->
+<g transform="translate(52 216) rotate(-25)" stroke="#94A3B8" stroke-width="1.5" fill="#1E293B">
+<rect x="28" y="10" width="15" height="22" rx="2" fill="#E2E8F0" />
+<rect x="2" y="13" width="22" height="15" rx="1" />
+<line x1="9" y1="13" x2="9" y2="28" stroke="#64748B" stroke-width="1" />
+<line x1="16" y1="13" x2="16" y2="28" stroke="#64748B" stroke-width="1" />
+<rect x="47" y="13" width="22" height="15" rx="1" />
+<line x1="54" y1="13" x2="54" y2="28" stroke="#64748B" stroke-width="1" />
+<line x1="61" y1="13" x2="61" y2="28" stroke="#64748B" stroke-width="1" />
 </g>
-<!-- 3. Top-Right Heavy Strategic Airlift Silhouette -->
-<g transform="translate(415 132) rotate(10)" fill="#CBD5E1" fill-opacity="0.88">
-<path d="M54 8L46 18L4 21L10 26L44 27L48 39L56 39L60 27L94 26L100 21L58 18L54 8Z" />
+<!-- 3. Top-Right Heavy Strategic Transport Aircraft -->
+<g transform="translate(404 126) rotate(9)" fill="#CBD5E1" fill-opacity="0.92">
+<path d="M58 7L49 18L4 21L10 27L47 28L51 42L60 42L64 28L102 27L108 21L63 18L58 7Z" />
 </g>
-<!-- 4. Mid-Right Rotorcraft Silhouette -->
-<g transform="translate(442 224)" fill="#CBD5E1" fill-opacity="0.85">
-<rect x="10" y="6" width="66" height="2" rx="1" />
-<rect x="41" y="8" width="4" height="5" />
-<path d="M26 14C26 11 34 10 46 10C56 10 62 13 62 18C62 22 56 24 44 24H28L12 20V16L26 16V14Z" />
-<rect x="30" y="26" width="26" height="2" rx="1" />
+<!-- 4. Mid-Right Utility Rotorcraft / Helicopter -->
+<g transform="translate(442 218)" fill="#CBD5E1" fill-opacity="0.9">
+<rect x="8" y="5" width="74" height="2.2" rx="1" />
+<rect x="43" y="7" width="4" height="5" />
+<path d="M27 14C27 11 35 10 48 10C59 10 66 13 66 19C66 23 59 25 46 25H29L10 21V16L27 16V14Z" />
+<rect x="31" y="27" width="28" height="2" rx="1" />
 </g>
-<!-- Central Hero Metallic Swept-Wing / Chevron Emblem -->
-<g transform="translate(174 118)">
-<path d="M12 118L244 16L134 86L96 96L12 118Z" fill="url(#wingSilverTop)" />
-<path d="M96 104L230 32L144 114L168 152L96 104Z" fill="url(#wingSilverBottom)" />
+<!-- Centered Exact Two-Piece Brushed Silver Swept-Wing / Chevron Logo -->
+<g transform="translate(168 112)">
+<!-- Upper Swept Delta Blade with Blue Rim Highlight -->
+<path d="M10 112L254 12L138 86L98 96L10 112Z" fill="url(#wingSilverBright)" />
+<path d="M10 112L254 12" stroke="#7DD3FC" stroke-width="2" />
+<!-- Lower Swept Chevron Under-Wing -->
+<path d="M98 103L240 28L146 116L172 158L98 103Z" fill="url(#wingSilverShadow)" />
 </g>
-<!-- LARIUMX Wordmark -->
+<!-- Wide-Tracked Metallic LARIUMX Wordmark Inside Crest -->
 <text
 x="300"
-y="326"
+y="328"
 text-anchor="middle"
-fill="url(#bezelMetal)"
+fill="url(#crestSteelOuter)"
 font-family="'Space Grotesk', sans-serif"
 font-size="54"
 font-weight="700"
@@ -515,129 +458,138 @@ letter-spacing="12"
 >
 LARIUMX
 </text>
-<!-- AEROSPACE INNOVATION Subtitle -->
+<!-- AEROSPACE INNOVATION Subtitle Inside Crest -->
 <text
 x="300"
-y="355"
+y="357"
 text-anchor="middle"
-fill="#E2E8F0"
+fill="#F8FAFC"
 font-family="'JetBrains Mono', monospace"
 font-size="14"
-font-weight="500"
+font-weight="600"
 letter-spacing="6.5"
 >
 AEROSPACE INNOVATION
 </text>
-<!-- Divider Rule with Center Maple Leaf Emblem -->
-<line x1="128" y1="382" x2="274" y2="382" stroke="#94A3B8" stroke-opacity="0.55" stroke-width="1.5" />
+<!-- Horizontal Metallic Divider Bar with Small Center Maple Leaf -->
+<line x1="122" y1="384" x2="272" y2="384" stroke="#CBD5E1" stroke-opacity="0.65" stroke-width="1.6" />
 <path
-d="M300 366L304 375L312 373L309 382L317 381L313 388L319 391L308 395L309 400H301V407H299V400H291L292 395L281 391L287 388L283 381L291 382L288 373L296 375L300 366Z"
-fill="#E2E8F0"
+d="M300 367L304 376L313 374L309 383L318 382L314 389L320 392L308 396L310 401H301V408H299V401H290L292 396L280 392L286 389L282 382L291 383L287 374L296 376L300 367Z"
+fill="#F8FAFC"
 />
-<line x1="326" y1="382" x2="472" y2="382" stroke="#94A3B8" stroke-opacity="0.55" stroke-width="1.5" />
+<line x1="328" y1="384" x2="478" y2="384" stroke="#CBD5E1" stroke-opacity="0.65" stroke-width="1.6" />
 <!-- DESIGN • ENGINEER • ELEVATE -->
 <text
 x="300"
-y="426"
+y="428"
 text-anchor="middle"
-fill="#CBD5E1"
+fill="#E2E8F0"
 font-family="'JetBrains Mono', monospace"
 font-size="12.5"
-font-weight="500"
+font-weight="600"
 letter-spacing="4.5"
 >
 DESIGN • ENGINEER • ELEVATE
 </text>
-<!-- Glowing Northern Earth Horizon Arc at Base -->
-<ellipse cx="300" cy="575" rx="315" ry="135" fill="url(#earthHorizonGlow)" />
-<path d="M52 492C195 432 405 432 548 492" stroke="#7DD3FC" stroke-width="3" stroke-opacity="0.9" />
-<!-- Subtle Sunburst Flare on Right Horizon Limb -->
-<circle cx="445" cy="462" r="26" fill="#FFFFFF" fill-opacity="0.35" />
-<circle cx="445" cy="462" r="8" fill="#FFFFFF" fill-opacity="0.9" />
-<!-- Northern City Light Constellation Points on Horizon -->
-<g fill="#FDE68A" fill-opacity="0.72">
-<circle cx="215" cy="495" r="1.6" />
-<circle cx="232" cy="504" r="1.4" />
-<circle cx="255" cy="492" r="1.8" />
-<circle cx="278" cy="508" r="1.5" />
-<circle cx="308" cy="496" r="1.7" />
-<circle cx="336" cy="512" r="1.4" />
-<circle cx="362" cy="498" r="1.6" />
+<!-- Glowing Blue Northern Earth Horizon with Canadian Coastline & City Lights -->
+<ellipse cx="300" cy="574" rx="315" ry="136" fill="url(#crestEarthArcGlow)" />
+<path d="M48 492C192 430 408 430 552 492" stroke="#7DD3FC" stroke-width="3.2" stroke-opacity="0.95" />
+<!-- Stylized Northern Canadian Archipelago & Coastline Contours -->
+<path
+d="M175 496L196 486L218 492L236 482L262 488L278 478L304 484L326 476L352 486L378 494L362 514L324 518L285 512L245 520L202 512L175 496Z"
+fill="#0F294A"
+fill-opacity="0.72"
+stroke="#38BDF8"
+stroke-opacity="0.45"
+stroke-width="1"
+/>
+<!-- Sunburst Flare on Right Orbital Horizon Limb -->
+<circle cx="448" cy="462" r="28" fill="#FFFFFF" fill-opacity="0.38" />
+<circle cx="448" cy="462" r="8" fill="#FFFFFF" fill-opacity="0.95" />
+<!-- Northern City Light Constellation Points -->
+<g fill="#FDE68A" fill-opacity="0.82">
+<circle cx="212" cy="498" r="1.7" />
+<circle cx="232" cy="506" r="1.5" />
+<circle cx="256" cy="494" r="1.8" />
+<circle cx="282" cy="510" r="1.6" />
+<circle cx="310" cy="498" r="1.8" />
+<circle cx="338" cy="512" r="1.5" />
+<circle cx="364" cy="500" r="1.7" />
 </g>
 </g>
-<!-- Cardinal Electric Rim Flares -->
-<circle cx="14" cy="300" r="5" fill="#7DD3FC" />
-<circle cx="586" cy="300" r="5" fill="#7DD3FC" />
-<circle cx="300" cy="14" r="4" fill="#FFFFFF" />
+<!-- Cardinal Electric Blue Lens Flares on Outer Bezel -->
+<circle cx="13" cy="300" r="5" fill="#7DD3FC" />
+<circle cx="587" cy="300" r="5" fill="#7DD3FC" />
+<circle cx="300" cy="13" r="4.5" fill="#FFFFFF" />
 </svg>
 </div>
-<p class="mt-4 text-center font-mono text-[11px] uppercase tracking-[0.2em] text-aerocyan">
-LARIUMX ORBITAL MISSION CREST · MULTI-DOMAIN AEROSPACE
+<p class="mt-5 text-center font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-aeroblue">
+LARIUMX ORBITAL MISSION CREST · CANADIAN AEROSPACE
 </p>
 </div>
-<!-- Right / Companion Visual: Interactive 3D-Tilt Anodized Executive Credential Card + Embossed Orbital Plate (8049_3.png aesthetic) -->
+<!-- Right Column: Anodized Black-Titanium LariumX Executive Card + Debossed Solar System Plate (8049_3.png) -->
 <div class="flex flex-col items-center">
 <div id="anodizedTiltContainer" class="anodized-card-wrap w-full max-w-[460px]">
 <div id="anodizedCard" class="anodized-card relative overflow-hidden rounded-2xl p-6 sm:p-8">
-<!-- Subtle Top Metallic Sheen Highlight -->
-<div class="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/40 to-transparent"></div>
-<!-- Centered Swept-Wing Emblem on Card -->
+<!-- Subtle Top Metallic Edge Highlight -->
+<div class="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/45 to-transparent"></div>
+<!-- Centered Brushed Metallic Two-Piece Swept-Wing / Chevron Logo on Card -->
 <div class="flex justify-center pt-2">
-<svg class="h-14 w-24 drop-shadow-[0_6px_14px_rgba(0,0,0,0.75)]" viewBox="0 0 64 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-<path d="M5 31.5L60 7.5L32.5 24.5L23.5 26.8L5 31.5Z" fill="url(#wingSilverTop)" />
-<path d="M23.5 28.4L56.5 11.2L35.2 31.2L40.8 40.5L23.5 28.4Z" fill="url(#wingSilverBottom)" />
+<svg class="h-16 w-28 drop-shadow-[0_8px_16px_rgba(0,0,0,0.85)]" viewBox="0 0 120 82" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<path d="M6 52L114 10L62 41L44 45.5L6 52Z" fill="url(#wingSilverBright)" />
+<path d="M44 48.5L108 16L65 54L76 72L44 48.5Z" fill="url(#wingSilverShadow)" />
 </svg>
 </div>
-<!-- Metallic Embossed Wordmark -->
+<!-- Metallic Silver Foil LARIUMX Wordmark & Subtitle -->
 <div class="mt-3 text-center">
-<p class="metallic-wordmark font-display text-2xl font-bold tracking-[0.28em] sm:text-3xl">
+<p class="silver-foil-text font-display text-2xl font-bold tracking-[0.28em] sm:text-3xl">
 LARIUMX
 </p>
-<p class="mt-1.5 font-mono text-[10px] font-medium uppercase tracking-[0.3em] text-slate-300">
+<p class="mt-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.3em] text-slate-300">
 AEROSPACE INNOVATION
 </p>
 </div>
 <!-- Precision Machined Seam Line -->
 <div class="mt-7 flex items-center">
-<div class="h-[1.5px] flex-1 bg-gradient-to-r from-black/80 via-slate-500/35 to-slate-400/50"></div>
-<div class="h-3 w-8 -skew-x-[38deg] border-b border-r border-slate-400/40"></div>
+<div class="h-[1.5px] flex-1 bg-gradient-to-r from-black/90 via-slate-500/40 to-slate-400/55"></div>
+<div class="h-3 w-8 -skew-x-[38deg] border-b border-r border-slate-400/45"></div>
 </div>
-<!-- Bottom Strip with Tagline & Beveled Corner Louver Grooves -->
+<!-- Bottom Strip with Tagline & 5 Diagonal Machined Louvers -->
 <div class="mt-4 flex items-end justify-between gap-4 pt-1">
-<p class="font-mono text-[10px] font-medium uppercase tracking-[0.22em] text-slate-300 sm:text-[11px]">
+<p class="font-mono text-[10px] font-semibold uppercase tracking-[0.22em] text-slate-300 sm:text-[11px]">
 DESIGN. ENGINEER. ELEVATE.
 </p>
-<!-- 5 Diagonal Machined Louver Grooves matching 8049_3.png -->
+<!-- 5 Diagonal Machined Corner Louver Grooves matching 8049_3.png -->
 <div class="flex items-center gap-1.5 pr-1" aria-hidden="true">
-<span class="h-7 w-1 rotate-[36deg] rounded-full bg-black/85 shadow-[1px_0_0_rgba(255,255,255,0.16)]"></span>
-<span class="h-8 w-1 rotate-[36deg] rounded-full bg-black/85 shadow-[1px_0_0_rgba(255,255,255,0.16)]"></span>
-<span class="h-9 w-1 rotate-[36deg] rounded-full bg-black/85 shadow-[1px_0_0_rgba(255,255,255,0.16)]"></span>
-<span class="h-8 w-1 rotate-[36deg] rounded-full bg-black/85 shadow-[1px_0_0_rgba(255,255,255,0.16)]"></span>
-<span class="h-6 w-1 rotate-[36deg] rounded-full bg-black/85 shadow-[1px_0_0_rgba(255,255,255,0.16)]"></span>
+<span class="h-7 w-1 rotate-[36deg] rounded-full bg-black/90 shadow-[1px_0_0_rgba(255,255,255,0.18)]"></span>
+<span class="h-8 w-1 rotate-[36deg] rounded-full bg-black/90 shadow-[1px_0_0_rgba(255,255,255,0.18)]"></span>
+<span class="h-9 w-1 rotate-[36deg] rounded-full bg-black/90 shadow-[1px_0_0_rgba(255,255,255,0.18)]"></span>
+<span class="h-8 w-1 rotate-[36deg] rounded-full bg-black/90 shadow-[1px_0_0_rgba(255,255,255,0.18)]"></span>
+<span class="h-6 w-1 rotate-[36deg] rounded-full bg-black/90 shadow-[1px_0_0_rgba(255,255,255,0.18)]"></span>
 </div>
 </div>
 </div>
 </div>
-<!-- Embossed Concentric Elliptical Orbital Ring & Constellation Engraving Beneath Card (8049_3.png lower motif) -->
-<div class="mt-4 w-full max-w-[460px] rounded-2xl border border-slate-700/35 bg-gradient-to-b from-[#0E131C] to-[#060910] p-4 shadow-inner">
-<svg class="h-auto w-full" viewBox="0 0 460 155" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Embossed Orbital Ring and Northern Constellation Engraving">
-<!-- Embossed Tilted Elliptical Orbits -->
+<!-- Debossed Elliptical Solar System Rings & Constellation Lines Beneath Card (8049_3.png lower plate) -->
+<div class="mt-4 w-full max-w-[460px] rounded-2xl border border-slate-300/80 bg-gradient-to-b from-[#161B24] to-[#0B0E14] p-4 shadow-md">
+<svg class="h-auto w-full" viewBox="0 0 460 155" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Debossed Elliptical Orbital Rings and Northern Constellation Lines">
+<!-- Debossed Tilted Elliptical Orbits -->
 <g transform="translate(215 72) rotate(-14)">
-<ellipse cx="0" cy="0" rx="185" ry="52" stroke="#94A3B8" stroke-opacity="0.28" stroke-width="1.5" />
-<ellipse cx="0" cy="0" rx="142" ry="39" stroke="#CBD5E1" stroke-opacity="0.22" stroke-width="1.2" />
-<ellipse cx="0" cy="0" rx="98" ry="26" stroke="#38BDF8" stroke-opacity="0.28" stroke-width="1.2" />
-<circle cx="152" cy="-28" r="3.5" fill="#64748B" stroke="#CBD5E1" stroke-opacity="0.45" />
-<circle cx="-118" cy="21" r="3" fill="#64748B" stroke="#CBD5E1" stroke-opacity="0.45" />
+<ellipse cx="0" cy="0" rx="185" ry="52" stroke="#94A3B8" stroke-opacity="0.34" stroke-width="1.5" />
+<ellipse cx="0" cy="0" rx="142" ry="39" stroke="#CBD5E1" stroke-opacity="0.26" stroke-width="1.2" />
+<ellipse cx="0" cy="0" rx="98" ry="26" stroke="#38BDF8" stroke-opacity="0.34" stroke-width="1.2" />
+<circle cx="152" cy="-28" r="3.5" fill="#64748B" stroke="#CBD5E1" stroke-opacity="0.55" />
+<circle cx="-118" cy="21" r="3" fill="#64748B" stroke="#CBD5E1" stroke-opacity="0.55" />
 </g>
-<!-- Northern Constellation Node Network -->
-<g stroke="#64748B" stroke-opacity="0.45" stroke-width="1.2">
+<!-- Northern Constellation Node Lines -->
+<g stroke="#94A3B8" stroke-opacity="0.48" stroke-width="1.2">
 <line x1="255" y1="115" x2="295" y2="132" />
 <line x1="295" y1="132" x2="342" y2="112" />
 <line x1="342" y1="112" x2="378" y2="92" />
 <line x1="378" y1="92" x2="412" y2="104" />
 <line x1="378" y1="92" x2="394" y2="68" />
 </g>
-<g fill="#94A3B8" fill-opacity="0.65">
+<g fill="#CBD5E1" fill-opacity="0.72">
 <circle cx="255" cy="115" r="3" />
 <circle cx="295" cy="132" r="3.5" />
 <circle cx="342" cy="112" r="3" />
@@ -645,40 +597,102 @@ DESIGN. ENGINEER. ELEVATE.
 <circle cx="412" cy="104" r="2.8" />
 <circle cx="394" cy="68" r="2.8" />
 </g>
-<!-- Bottom Mini Swept-Wing Monogram & Four-Point Star -->
-<g transform="translate(212 126) scale(0.45)">
-<path d="M5 31.5L60 7.5L32.5 24.5L23.5 26.8L5 31.5Z" fill="#94A3B8" fill-opacity="0.65" />
-<path d="M23.5 28.4L56.5 11.2L35.2 31.2L40.8 40.5L23.5 28.4Z" fill="#64748B" fill-opacity="0.65" />
+<!-- Bottom Mini Two-Piece Swept-Wing Monogram & Four-Point Star -->
+<g transform="translate(208 122) scale(0.28)">
+<path d="M6 52L114 10L62 41L44 45.5L6 52Z" fill="#CBD5E1" fill-opacity="0.75" />
+<path d="M44 48.5L108 16L65 54L76 72L44 48.5Z" fill="#94A3B8" fill-opacity="0.75" />
 </g>
-<path d="M412 124L415 132L423 135L415 138L412 146L409 138L401 135L409 132L412 124Z" fill="#94A3B8" fill-opacity="0.45" />
+<path d="M412 124L415 132L423 135L415 138L412 146L409 138L401 135L409 132L412 124Z" fill="#CBD5E1" fill-opacity="0.55" />
 </svg>
 </div>
-<p class="mt-4 text-center font-mono text-[11px] uppercase tracking-[0.2em] text-slate-300">
+<p class="mt-5 text-center font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-mutedink">
 ANODIZED TITANIUM CREDENTIAL · HOVER TO TILT
 </p>
 </div>
 </div>
 </div>
 </section>
+<!-- Aurora-I (TRL 3) Positioning & Navigation Architecture Section -->
+<section id="aurora-i" class="border-b border-slate-200 bg-white py-16 sm:py-24">
+<div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+<div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+<div class="max-w-3xl">
+<p class="font-mono text-xs font-bold uppercase tracking-[0.22em] text-aeroblue">Resilient Positioning, Navigation &amp; Timing</p>
+<h2 class="mt-2 font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl">Aurora-I · TRL 3 Architecture</h2>
+<p class="mt-3 text-base leading-relaxed text-mutedink">
+Engineered in Alberta for high-latitude Canadian missions where satellite constellations face atmospheric scintillation, signal jamming, or deliberate spoofing.
+</p>
+</div>
+<span class="inline-flex w-fit items-center gap-2 rounded-full border border-aeroblue/30 bg-sky-50 px-3.5 py-1.5 font-mono text-xs font-semibold uppercase tracking-wider text-aeroblue">
+<span class="h-1.5 w-1.5 rounded-full bg-aeroblue"></span>
+TRL 3 · High-Latitude PNT
+</span>
+</div>
+<!-- 3-Column Technical Architecture Grid -->
+<div class="mt-10 grid gap-6 md:grid-cols-3">
+<article class="minimal-card rounded-2xl p-6 sm:p-7">
+<div class="flex items-center justify-between">
+<span class="font-mono text-xs font-bold uppercase tracking-wider text-aeroblue">01 / Continuity</span>
+<svg class="h-5 w-5 text-aeroblue" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+<circle cx="12" cy="12" r="9" />
+<path d="M12 3v3M12 18v3M3 12h3M18 12h3" />
+<circle cx="12" cy="12" r="2.5" />
+</svg>
+</div>
+<h3 class="mt-4 font-display text-xl font-bold text-ink">GNSS-Denied Resilience</h3>
+<p class="mt-2.5 text-sm leading-relaxed text-mutedink">
+Multi-sensor inertial fusion paired with celestial and terrain-referenced navigation maintains bounded position accuracy without external satellite lock.
+</p>
+</article>
+<article class="minimal-card rounded-2xl p-6 sm:p-7">
+<div class="flex items-center justify-between">
+<span class="font-mono text-xs font-bold uppercase tracking-wider text-aeroblue">02 / Protection</span>
+<svg class="h-5 w-5 text-aeroblue" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+<path d="M9 12l2 2 4-4" />
+</svg>
+</div>
+<h3 class="mt-4 font-display text-xl font-bold text-ink">Anti-Spoofing Integrity</h3>
+<p class="mt-2.5 text-sm leading-relaxed text-mutedink">
+Real-time RF and kinematic anomaly detection isolates counterfeit ephemeris data and executes autonomous fallback across contested northern airspace.
+</p>
+</article>
+<article class="minimal-card rounded-2xl p-6 sm:p-7">
+<div class="flex items-center justify-between">
+<span class="font-mono text-xs font-bold uppercase tracking-wider text-aeroblue">03 / Integration</span>
+<svg class="h-5 w-5 text-aeroblue" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+<path d="M12 2L2 7l10 5 10-5-10-5z" />
+<path d="M2 17l10 5 10-5" />
+<path d="M2 12l10 5 10-5" />
+</svg>
+</div>
+<h3 class="mt-4 font-display text-xl font-bold text-ink">Northern Aerial Integration</h3>
+<p class="mt-2.5 text-sm leading-relaxed text-mutedink">
+Modular, low-SWaP (Size, Weight, and Power) avionics architecture tailored for Canadian fixed-wing, rotorcraft, and long-endurance unmanned platforms.
+</p>
+</article>
+</div>
+</div>
+</section>
 <!-- Filterable News & Products Section -->
-<section id="news-products" class="border-b border-aerocyan/15 py-16 sm:py-24">
+<section id="news-products" class="border-b border-slate-200 bg-softslate py-16 sm:py-24">
 <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
 <div class="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
 <div>
-<p class="font-mono text-xs font-semibold uppercase tracking-[0.22em] text-aerocyan">Programs &amp; Briefings</p>
-<h2 class="mt-2 font-display text-3xl font-bold tracking-tight text-crisp sm:text-4xl">News &amp; Products</h2>
-<p class="mt-2 max-w-2xl text-sm text-slate-300 sm:text-base">
+<p class="font-mono text-xs font-bold uppercase tracking-[0.22em] text-aeroblue">Programs &amp; Briefings</p>
+<h2 class="mt-2 font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl">News &amp; Products</h2>
+<p class="mt-2 max-w-2xl text-sm text-mutedink sm:text-base">
 Explore Aurora-I navigation systems, multi-domain platform compatibility, and LariumX Aerospace Inc. engineering briefings.
 </p>
 </div>
-<!-- Filter Tabs: All, Products, News -->
+<!-- Interactive Filter Tabs: All, Products, News -->
 <div role="tablist" aria-label="Filter News and Products" class="flex flex-wrap gap-2">
 <button
 type="button"
 role="tab"
 aria-selected="true"
 data-filter="all"
-class="filter-tab is-active rounded-xl border border-aerocyan/30 bg-slatevoid px-4 py-2.5 font-mono text-xs font-semibold uppercase tracking-wider text-crisp transition hover:border-aerocyan"
+class="filter-tab is-active rounded-xl border border-slate-300 bg-white px-4 py-2.5 font-mono text-xs font-semibold uppercase tracking-wider text-ink transition hover:border-aeroblue"
 >
 All
 </button>
@@ -687,7 +701,7 @@ type="button"
 role="tab"
 aria-selected="false"
 data-filter="product"
-class="filter-tab rounded-xl border border-aerocyan/30 bg-slatevoid px-4 py-2.5 font-mono text-xs font-semibold uppercase tracking-wider text-crisp transition hover:border-aerocyan"
+class="filter-tab rounded-xl border border-slate-300 bg-white px-4 py-2.5 font-mono text-xs font-semibold uppercase tracking-wider text-ink transition hover:border-aeroblue"
 >
 Products
 </button>
@@ -696,7 +710,7 @@ type="button"
 role="tab"
 aria-selected="false"
 data-filter="news"
-class="filter-tab rounded-xl border border-aerocyan/30 bg-slatevoid px-4 py-2.5 font-mono text-xs font-semibold uppercase tracking-wider text-crisp transition hover:border-aerocyan"
+class="filter-tab rounded-xl border border-slate-300 bg-white px-4 py-2.5 font-mono text-xs font-semibold uppercase tracking-wider text-ink transition hover:border-aeroblue"
 >
 News
 </button>
@@ -705,100 +719,100 @@ News
 <!-- Structured Corporate Cards Grid -->
 <div class="mt-10 grid gap-6 md:grid-cols-2">
 <!-- Card 1: Aurora-I Navigation Suite (Product · TRL 3) -->
-<article data-category="product" class="catalog-card aerospace-panel flex flex-col justify-between rounded-2xl p-6 sm:p-7">
+<article data-category="product" class="catalog-card minimal-card flex flex-col justify-between rounded-2xl p-6 sm:p-7">
 <div>
 <div class="flex items-center justify-between gap-2">
-<span class="rounded-md border border-aerocyan/45 bg-aerocyan/10 px-2.5 py-1 font-mono text-xs font-semibold uppercase tracking-wider text-aerocyan">Product</span>
-<span class="font-mono text-xs font-semibold text-aerocyan">TRL 3</span>
+<span class="rounded-md border border-aeroblue/30 bg-sky-50 px-2.5 py-1 font-mono text-xs font-bold uppercase tracking-wider text-aeroblue">Product</span>
+<span class="font-mono text-xs font-bold text-aeroblue">TRL 3</span>
 </div>
-<h3 class="mt-4 font-display text-xl font-bold text-crisp">Aurora-I Navigation Suite</h3>
-<p class="mt-2.5 text-sm leading-relaxed text-slate-300">
+<h3 class="mt-4 font-display text-xl font-bold text-ink">Aurora-I Navigation Suite</h3>
+<p class="mt-2.5 text-sm leading-relaxed text-mutedink">
 TRL 3 resilient positioning and navigation suite built for Canadian defense and commercial aerial platforms operating across GNSS-denied or spoofed northern zones.
 </p>
 </div>
-<div class="mt-6 flex items-center justify-between border-t border-aerocyan/15 pt-4 font-mono text-xs text-slate-300">
+<div class="mt-6 flex items-center justify-between border-t border-slate-100 pt-4 font-mono text-xs text-mutedink">
 <span>System · Flagship PNT</span>
-<span class="text-aerocyan">Alberta, Canada</span>
+<span class="font-semibold text-aeroblue">Alberta, Canada</span>
 </div>
 </article>
 <!-- Card 2: Northern Airspace Validation Program (News) -->
-<article data-category="news" class="catalog-card aerospace-panel flex flex-col justify-between rounded-2xl p-6 sm:p-7">
+<article data-category="news" class="catalog-card minimal-card flex flex-col justify-between rounded-2xl p-6 sm:p-7">
 <div>
 <div class="flex items-center justify-between gap-2">
-<span class="rounded-md border border-sky-400/35 bg-steelplate px-2.5 py-1 font-mono text-xs font-semibold uppercase tracking-wider text-sky-300">News</span>
-<span class="font-mono text-xs text-slate-300">Program Briefing</span>
+<span class="rounded-md border border-slate-300 bg-slate-100 px-2.5 py-1 font-mono text-xs font-bold uppercase tracking-wider text-ink">News</span>
+<span class="font-mono text-xs text-mutedink">Program Briefing</span>
 </div>
-<h3 class="mt-4 font-display text-xl font-bold text-crisp">Northern Airspace Validation Program</h3>
-<p class="mt-2.5 text-sm leading-relaxed text-slate-300">
+<h3 class="mt-4 font-display text-xl font-bold text-ink">Northern Airspace Validation Program</h3>
+<p class="mt-2.5 text-sm leading-relaxed text-mutedink">
 Advancing high-latitude sensor fusion benchmarks and anti-spoofing telemetry validation for contested and degraded northern Canadian flight corridors.
 </p>
 </div>
-<div class="mt-6 flex items-center justify-between border-t border-aerocyan/15 pt-4 font-mono text-xs text-slate-300">
+<div class="mt-6 flex items-center justify-between border-t border-slate-100 pt-4 font-mono text-xs text-mutedink">
 <span>Scope · Defense &amp; Commercial</span>
-<span class="text-sky-300">Active Milestone</span>
+<span class="font-semibold text-aeroblue">Active Milestone</span>
 </div>
 </article>
 <!-- Card 3: Multi-Domain Platform Compatibility (Product) -->
-<article data-category="product" class="catalog-card aerospace-panel flex flex-col justify-between rounded-2xl p-6 sm:p-7">
+<article data-category="product" class="catalog-card minimal-card flex flex-col justify-between rounded-2xl p-6 sm:p-7">
 <div>
 <div class="flex items-center justify-between gap-2">
-<span class="rounded-md border border-aerocyan/45 bg-aerocyan/10 px-2.5 py-1 font-mono text-xs font-semibold uppercase tracking-wider text-aerocyan">Product</span>
-<span class="font-mono text-xs font-semibold text-aerocyan">Modular Avionics</span>
+<span class="rounded-md border border-aeroblue/30 bg-sky-50 px-2.5 py-1 font-mono text-xs font-bold uppercase tracking-wider text-aeroblue">Product</span>
+<span class="font-mono text-xs font-bold text-aeroblue">Modular Avionics</span>
 </div>
-<h3 class="mt-4 font-display text-xl font-bold text-crisp">Multi-Domain Platform Compatibility — Fixed-Wing, Rotorcraft &amp; Orbital Relay</h3>
-<p class="mt-2.5 text-sm leading-relaxed text-slate-300">
+<h3 class="mt-4 font-display text-xl font-bold text-ink">Multi-Domain Platform Compatibility</h3>
+<p class="mt-2.5 text-sm leading-relaxed text-mutedink">
 Cross-platform interface architecture supporting tactical fixed-wing aircraft, heavy airlift, northern rotorcraft, and orbital relay telemetry synchronization.
 </p>
 </div>
-<div class="mt-6 flex items-center justify-between border-t border-aerocyan/15 pt-4 font-mono text-xs text-slate-300">
+<div class="mt-6 flex items-center justify-between border-t border-slate-100 pt-4 font-mono text-xs text-mutedink">
 <span>Architecture · Low-SWaP</span>
-<span class="text-aerocyan">Multi-Domain</span>
+<span class="font-semibold text-aeroblue">Multi-Domain</span>
 </div>
 </article>
 <!-- Card 4: Alberta Aerospace Engineering Update (News) -->
-<article data-category="news" class="catalog-card aerospace-panel flex flex-col justify-between rounded-2xl p-6 sm:p-7">
+<article data-category="news" class="catalog-card minimal-card flex flex-col justify-between rounded-2xl p-6 sm:p-7">
 <div>
 <div class="flex items-center justify-between gap-2">
-<span class="rounded-md border border-sky-400/35 bg-steelplate px-2.5 py-1 font-mono text-xs font-semibold uppercase tracking-wider text-sky-300">News</span>
-<span class="font-mono text-xs text-slate-300">Corporate Update</span>
+<span class="rounded-md border border-slate-300 bg-slate-100 px-2.5 py-1 font-mono text-xs font-bold uppercase tracking-wider text-ink">News</span>
+<span class="font-mono text-xs text-mutedink">Corporate Update</span>
 </div>
-<h3 class="mt-4 font-display text-xl font-bold text-crisp">Alberta Aerospace Engineering Update</h3>
-<p class="mt-2.5 text-sm leading-relaxed text-slate-300">
+<h3 class="mt-4 font-display text-xl font-bold text-ink">Alberta Aerospace Engineering Update</h3>
+<p class="mt-2.5 text-sm leading-relaxed text-mutedink">
 LariumX Aerospace Inc. continues sovereign Canadian navigation engineering in Alberta, supporting mission-critical northern defense and commercial operators.
 </p>
 </div>
-<div class="mt-6 flex items-center justify-between border-t border-aerocyan/15 pt-4 font-mono text-xs text-slate-300">
+<div class="mt-6 flex items-center justify-between border-t border-slate-100 pt-4 font-mono text-xs text-mutedink">
 <span>Headquarters · Alberta, Canada</span>
-<span class="text-sky-300">LariumX Aerospace Inc.</span>
+<span class="font-semibold text-aeroblue">LariumX Aerospace Inc.</span>
 </div>
 </article>
 </div>
 </div>
 </section>
 </main>
-<!-- Minimal Privacy-First Corporate Footer -->
-<footer id="contact" class="bg-obsidian py-12">
+<!-- Minimal Privacy-First Corporate Footer (Zero Personal Identifiers) -->
+<footer id="contact" class="bg-white py-12">
 <div class="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 px-4 sm:flex-row sm:items-center sm:px-6 lg:px-8">
 <div class="flex items-center gap-3.5">
-<!-- Consistent Swept-Wing Emblem -->
-<svg class="h-6 w-8 shrink-0" viewBox="0 0 64 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-<path d="M5 31.5L60 7.5L32.5 24.5L23.5 26.8L5 31.5Z" fill="url(#wingSilverTop)" />
-<path d="M23.5 28.4L56.5 11.2L35.2 31.2L40.8 40.5L23.5 28.4Z" fill="url(#wingSilverBottom)" />
+<!-- Consistent Two-Piece Swept-Wing / Chevron Logo -->
+<svg class="h-7 w-9 shrink-0" viewBox="0 0 120 82" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<path d="M6 52L114 10L62 41L44 45.5L6 52Z" fill="url(#wingMarkUpperLight)" />
+<path d="M44 48.5L108 16L65 54L76 72L44 48.5Z" fill="url(#wingMarkLowerLight)" />
 </svg>
 <div>
-<p class="font-display text-sm font-bold tracking-[0.16em] text-crisp">LariumX Aerospace Inc.</p>
-<p class="mt-0.5 font-mono text-xs text-slate-400">Alberta, Canada</p>
+<p class="font-display text-sm font-bold tracking-[0.16em] text-ink">LariumX Aerospace Inc.</p>
+<p class="mt-0.5 font-mono text-xs text-mutedink">Alberta, Canada</p>
 </div>
 </div>
 <a
 href="mailto:contact@lariumxaerospace.com"
-class="rounded-xl border border-aerocyan/30 bg-slatevoid px-4 py-2.5 font-mono text-xs font-medium text-aerocyan transition hover:border-aerocyan hover:bg-aerocyan/10"
+class="rounded-xl border border-aeroblue/35 bg-sky-50/70 px-4 py-2.5 font-mono text-xs font-semibold text-aeroblue transition hover:border-aeroblue hover:bg-sky-100/70"
 >
 contact@lariumxaerospace.com
 </a>
 </div>
 </footer>
-<!-- Lightweight Interactive Script: Orbital Hero Nodes, 3D Card Tilt, Crest Toggle, Filter Tabs & Mobile Menu -->
+<!-- Interactive Script: Orbiting Planet Nodes, 3D Card Tilt, Filter Tabs & Mobile Menu -->
 <script>
 (function () {
 try {
@@ -852,27 +866,7 @@ tiltContainer.addEventListener('mouseleave', function () {
 anodizedCard.style.transform = 'rotateX(0deg) rotateY(0deg)';
 });
 }
-// 4. Mission Crest View Highlight Toggle
-var btnVector = document.getElementById('crestModeVector');
-var btnInspect = document.getElementById('crestModeInspect');
-var crestSvg = document.getElementById('missionCrestSvg');
-if (btnVector && btnInspect && crestSvg) {
-btnVector.addEventListener('click', function () {
-crestSvg.style.transform = 'scale(1)';
-btnVector.classList.add('bg-aerocyan', 'text-obsidian');
-btnVector.classList.remove('text-slate-300');
-btnInspect.classList.remove('bg-aerocyan', 'text-obsidian');
-btnInspect.classList.add('text-slate-300');
-});
-btnInspect.addEventListener('click', function () {
-crestSvg.style.transform = 'scale(1.04)';
-btnInspect.classList.add('bg-aerocyan', 'text-obsidian');
-btnInspect.classList.remove('text-slate-300');
-btnVector.classList.remove('bg-aerocyan', 'text-obsidian');
-btnVector.classList.add('text-slate-300');
-});
-}
-// 5. Subtle Orbiting Planet Nodes & Starfield Canvas behind Hero
+// 4. Subtle Orbiting Planet Dots Canvas Behind Hero
 var canvas = document.getElementById('orbitalHeroCanvas');
 if (canvas && canvas.getContext) {
 var ctx = canvas.getContext('2d');
@@ -880,10 +874,10 @@ var dpr = Math.min(window.devicePixelRatio || 1, 2);
 var width = 0;
 var height = 0;
 var planets = [
-{ rxRatio: 0.44, ryRatio: 0.165, angle: 0.4, speed: 0.0022, radius: 3.4, color: '#38BDF8' },
-{ rxRatio: 0.34, ryRatio: 0.128, angle: 2.3, speed: 0.0031, radius: 2.8, color: '#F8FAFC' },
-{ rxRatio: 0.24, ryRatio: 0.09, angle: 4.1, speed: 0.0042, radius: 2.5, color: '#0EA5E9' },
-{ rxRatio: 0.15, ryRatio: 0.056, angle: 1.2, speed: 0.0055, radius: 2.2, color: '#F6BD60' }
+{ rxRatio: 0.44, ryRatio: 0.16, angle: 0.4, speed: 0.002, radius: 3.4, color: '#0284C7' },
+{ rxRatio: 0.34, ryRatio: 0.125, angle: 2.3, speed: 0.0028, radius: 2.8, color: '#334155' },
+{ rxRatio: 0.24, ryRatio: 0.088, angle: 4.1, speed: 0.0038, radius: 2.6, color: '#2563EB' },
+{ rxRatio: 0.15, ryRatio: 0.055, angle: 1.2, speed: 0.0048, radius: 2.3, color: '#F59E0B' }
 ];
 function resizeCanvas() {
 var parent = canvas.parentElement;
@@ -902,7 +896,7 @@ var sinT = Math.sin(tiltAngle);
 function animateOrbits() {
 ctx.clearRect(0, 0, width, height);
 var cx = width * 0.5;
-var cy = height * 0.43;
+var cy = height * 0.41;
 var scaleBase = Math.max(width, 960);
 for (var i = 0; i < planets.length; i++) {
 var p = planets[i];
@@ -911,12 +905,11 @@ var rx = scaleBase * p.rxRatio;
 var ry = scaleBase * p.ryRatio;
 var lx = Math.cos(p.angle) * rx;
 var ly = Math.sin(p.angle) * ry;
-// Apply -13deg orbital tilt matching SVG ellipses
 var x = cx + (lx * cosT - ly * sinT);
 var y = cy + (lx * sinT + ly * cosT);
 ctx.beginPath();
-ctx.arc(x, y, p.radius * 2.6, 0, Math.PI * 2);
-ctx.fillStyle = 'rgba(56, 189, 248, 0.16)';
+ctx.arc(x, y, p.radius * 2.5, 0, Math.PI * 2);
+ctx.fillStyle = 'rgba(2, 132, 199, 0.14)';
 ctx.fill();
 ctx.beginPath();
 ctx.arc(x, y, p.radius, 0, Math.PI * 2);
