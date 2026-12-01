@@ -1,1 +1,257 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LariumX Aerospace Inc. | Content, Media &amp; Technical Library</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#060911',
+            carddark: '#0c1220',
+            aeroblue: '#38bdf8',
+            silvertext: '#e2e8f0',
+            mutedslate: '#94a3b8'
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-obsidian text-silvertext antialiased selection:bg-aeroblue/30 selection:text-white">
 
+  <!-- Top Navigation -->
+  <header id="top" class="sticky top-0 z-50 border-b border-slate-800/80 bg-obsidian/90 backdrop-blur-md">
+    <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
+      <!-- LARIUMX Brand Wordmark -->
+      <a href="index.html" class="inline-flex flex-col items-start group focus:outline-none">
+        <svg class="h-8 w-auto" viewBox="0 0 330 34" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="LARIUMX">
+          <defs>
+            <linearGradient id="lariumxTextSilver" x1="0" y1="0" x2="330" y2="34" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#f8fafc" />
+              <stop offset="50%" stop-color="#cbd5e1" />
+              <stop offset="100%" stop-color="#64748b" />
+            </linearGradient>
+            <linearGradient id="lariumxAccentBlue" x1="40" y1="2" x2="86" y2="32" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#7dd3fc" />
+              <stop offset="100%" stop-color="#0284c7" />
+            </linearGradient>
+          </defs>
+          <!-- L -->
+          <path d="M6 5H13V24H32V30H6V5Z" fill="url(#lariumxTextSilver)" />
+          <!-- A (Crossbar-less Chevron A) -->
+          <path d="M58 4L78 30H70.2L58 13.8L45.8 30H38L58 4Z" fill="url(#lariumxAccentBlue)" />
+          <!-- R -->
+          <path d="M88 5H106C112.5 5 117 8.8 117 14.3C117 18.6 114.3 21.8 110 23L118 30H109.2L102.2 23.6H95V30H88V5ZM95 10.6V18.2H105.2C108.4 18.2 110.2 16.7 110.2 14.4C110.2 12.1 108.4 10.6 105.2 10.6H95Z" fill="url(#lariumxTextSilver)" />
+          <!-- I -->
+          <path d="M128 5H135V30H128V5Z" fill="url(#lariumxTextSilver)" />
+          <!-- U -->
+          <path d="M148 5H155V19.5C155 23.2 157.4 25.2 161.5 25.2C165.6 25.2 168 23.2 168 19.5V5H175V19.8C175 26.8 169.8 30.6 161.5 30.6C153.2 30.6 148 26.8 148 19.8V5Z" fill="url(#lariumxTextSilver)" />
+          <!-- M -->
+          <path d="M188 5H195.5L206 20.5L216.5 5H224V30H217V14.2L206 29.8L195 14.2V30H188V5Z" fill="url(#lariumxTextSilver)" />
+          <!-- X (Bold Extended Metallic X) -->
+          <path d="M242 2H251.5L265 14.5L278.5 2H288L270.5 17.5L289.2 32H279.5L265 20.2L250.5 32H240.8L259.5 17.5L242 2Z" fill="url(#lariumxTextSilver)" />
+        </svg>
+        <span class="mt-1 font-mono text-[9.5px] font-semibold tracking-[0.28em] text-mutedslate">LARIUMX AEROSPACE INNOVATION</span>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav aria-label="Primary Navigation" class="hidden items-center gap-8 md:flex">
+        <a href="index.html" class="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-mutedslate transition hover:text-aeroblue">Home</a>
+        <a href="aurora-1.html" class="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-mutedslate transition hover:text-aeroblue">Aurora-I</a>
+        <a href="news-and-products.html" class="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-mutedslate transition hover:text-aeroblue">News &amp; Products</a>
+        <a href="financials.html" class="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-mutedslate transition hover:text-aeroblue">Financials</a>
+        <a href="leadership.html" class="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-mutedslate transition hover:text-aeroblue">Leadership</a>
+        <a href="investors.html" class="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-mutedslate transition hover:text-aeroblue">Investors</a>
+        <a href="updates.html" class="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-mutedslate transition hover:text-aeroblue">Updates</a>
+        <a href="content.html" class="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-white transition hover:text-slate-200">Content</a>
+        <a href="events.html" class="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-mutedslate transition hover:text-aeroblue">Showcase</a>
+      </nav>
+
+      <!-- Mobile Menu Button -->
+      <button id="mobileMenuBtn" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="Toggle navigation menu" class="inline-flex items-center justify-center rounded-xl border border-slate-800 bg-carddark p-2.5 text-silvertext transition hover:border-aeroblue md:hidden">
+        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="18" x2="21" y2="18" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Dropdown -->
+    <nav id="mobileNav" aria-label="Mobile Navigation" class="hidden border-t border-slate-800 bg-obsidian px-4 py-4 md:hidden">
+      <div class="flex flex-col space-y-3">
+        <a href="index.html" class="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-mutedslate hover:text-aeroblue">Home</a>
+        <a href="aurora-1.html" class="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-mutedslate hover:text-aeroblue">Aurora-I</a>
+        <a href="news-and-products.html" class="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-mutedslate hover:text-aeroblue">News &amp; Products</a>
+        <a href="financials.html" class="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-mutedslate hover:text-aeroblue">Financials</a>
+        <a href="leadership.html" class="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-mutedslate hover:text-aeroblue">Leadership</a>
+        <a href="investors.html" class="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-mutedslate hover:text-aeroblue">Investors</a>
+        <a href="updates.html" class="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-mutedslate hover:text-aeroblue">Updates</a>
+        <a href="content.html" class="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-white">Content</a>
+        <a href="events.html" class="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-mutedslate hover:text-aeroblue">Showcase</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="relative overflow-hidden border-b border-slate-800/80 py-16 sm:py-24">
+    <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(56,189,248,0.12),transparent_55%)]"></div>
+    <div class="mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
+      <div class="lg:col-span-8">
+        <div class="inline-flex items-center gap-2 rounded-full border border-aeroblue/30 bg-aeroblue/10 px-3.5 py-1.5 font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-aeroblue">
+          <span class="h-1.5 w-1.5 rounded-full bg-aeroblue"></span>
+          Media Vault, Videos &amp; Technical Notes
+        </div>
+        <h1 class="mt-6 text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl">
+          Future Tech &amp; <span class="bg-gradient-to-r from-sky-300 via-aeroblue to-cyan-200 bg-clip-text text-transparent">What Flies Next.</span>
+        </h1>
+        <p class="mt-5 max-w-2xl text-base leading-relaxed text-mutedslate sm:text-lg">
+          Curated video reels, aerial footage, and technical summaries for <strong class="text-white">Aurora-I (TRL 3)</strong> navigation systems built for Canadian defense and commercial aerial platforms in northern GNSS-denied and spoofed zones.
+        </p>
+        <div class="mt-8 flex flex-wrap gap-4">
+          <a href="#media-library" class="rounded-xl bg-aeroblue px-6 py-3 font-mono text-xs font-bold uppercase tracking-[0.16em] text-obsidian transition hover:bg-sky-300">
+            Browse Media Slots
+          </a>
+          <a href="events.html" class="rounded-xl border border-slate-700 bg-carddark px-6 py-3 font-mono text-xs font-semibold uppercase tracking-[0.16em] text-white transition hover:border-aeroblue hover:text-aeroblue">
+            View Showcase
+          </a>
+        </div>
+      </div>
+
+      <!-- Crest / Program Card -->
+      <div class="lg:col-span-4">
+        <div class="rounded-2xl border border-slate-800 bg-carddark/90 p-6 shadow-2xl shadow-black/60">
+          <div class="flex items-center gap-4">
+            <img src="6694.png" alt="LariumX Aerospace Emblem" class="h-14 w-14 rounded-xl border border-slate-700/80 bg-obsidian object-contain p-1.5" />
+            <div>
+              <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-aeroblue">Content Index</p>
+              <h2 class="text-lg font-bold text-white">Aurora-I Archive</h2>
+              <p class="font-mono text-xs text-mutedslate">Stage: TRL 3</p>
+            </div>
+          </div>
+          <div class="mt-6 space-y-3 border-t border-slate-800 pt-5 font-mono text-xs">
+            <div class="flex justify-between">
+              <span class="text-mutedslate">OPERATING FOCUS</span>
+              <span class="text-white">Northern GNSS-Denied / Spoofed</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-mutedslate">SECTORS</span>
+              <span class="text-white">Defense &amp; Commercial Aerial</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-mutedslate">BASE</span>
+              <span class="text-white">Fort McMurray, AB</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Video & Visual Content Grid (Duplicate any <article> card to add more content) -->
+  <section id="media-library" class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+    <div class="border-b border-slate-800 pb-6">
+      <p class="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-aeroblue">Media &amp; Visuals</p>
+      <h2 class="mt-2 text-2xl font-bold text-white sm:text-3xl">Videos, Flight Clips &amp; System Visuals</h2>
+    </div>
+
+    <div class="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      <!-- Content Card 1 -->
+      <article class="flex flex-col justify-between overflow-hidden rounded-2xl border border-slate-800 bg-carddark transition hover:border-aeroblue/60">
+        <div>
+          <div class="flex h-44 flex-col items-center justify-center border-b border-slate-800 bg-gradient-to-br from-slate-900 via-obsidian to-slate-950 p-6 text-center">
+            <span class="rounded border border-aeroblue/40 bg-aeroblue/10 px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.18em] text-aeroblue">VIDEO SLOT // 01</span>
+            <p class="mt-3 font-mono text-xs text-white">Aurora-I Aerial Flight Reel</p>
+            <p class="mt-1 text-[11px] text-mutedslate">Embed video or link clip here</p>
+          </div>
+          <div class="p-6">
+            <h3 class="text-lg font-bold text-white">Aurora-I Aerial Navigation Footage</h3>
+            <p class="mt-2 text-sm leading-relaxed text-mutedslate">
+              Visual demonstration highlighting Aurora-I (TRL 3) platform flight and navigation capabilities for northern Canadian defense and commercial aerial use.
+            </p>
+          </div>
+        </div>
+        <div class="border-t border-slate-800 px-6 py-4 font-mono text-xs text-mutedslate">
+          Category: Aerial Video
+        </div>
+      </article>
+
+      <!-- Content Card 2 -->
+      <article class="flex flex-col justify-between overflow-hidden rounded-2xl border border-slate-800 bg-carddark transition hover:border-aeroblue/60">
+        <div>
+          <div class="flex h-44 flex-col items-center justify-center border-b border-slate-800 bg-gradient-to-br from-slate-900 via-obsidian to-slate-950 p-6 text-center">
+            <span class="rounded border border-sky-400/40 bg-sky-500/10 px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.18em] text-sky-300">BRIEFING SLOT // 02</span>
+            <p class="mt-3 font-mono text-xs text-white">Northern Navigation Architecture</p>
+            <p class="mt-1 text-[11px] text-mutedslate">Add diagram, slide deck, or notes here</p>
+          </div>
+          <div class="p-6">
+            <h3 class="text-lg font-bold text-white">GNSS-Denied &amp; Spoofed Flight Notes</h3>
+            <p class="mt-2 text-sm leading-relaxed text-mutedslate">
+              Technical notes covering resilient aerial navigation performance where satellite positioning is degraded, denied, or spoofed in high-latitude corridors.
+            </p>
+          </div>
+        </div>
+        <div class="border-t border-slate-800 px-6 py-4 font-mono text-xs text-mutedslate">
+          Category: Technical Brief
+        </div>
+      </article>
+
+      <!-- Content Card 3 -->
+      <article class="flex flex-col justify-between overflow-hidden rounded-2xl border border-slate-800 bg-carddark transition hover:border-aeroblue/60">
+        <div>
+          <div class="flex h-44 flex-col items-center justify-center border-b border-slate-800 bg-gradient-to-br from-slate-900 via-obsidian to-slate-950 p-6 text-center">
+            <span class="rounded border border-emerald-400/40 bg-emerald-500/10 px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.18em] text-emerald-300">MEDIA SLOT // 03</span>
+            <p class="mt-3 font-mono text-xs text-white">Field &amp; Bench Documentation</p>
+            <p class="mt-1 text-[11px] text-mutedslate">Add photos, logs, or media links here</p>
+          </div>
+          <div class="p-6">
+            <h3 class="text-lg font-bold text-white">TRL 3 Progression &amp; Field Records</h3>
+            <p class="mt-2 text-sm leading-relaxed text-mutedslate">
+              Organized visual and written records supporting ongoing Aurora-I development across Canadian defense and commercial aerial applications.
+            </p>
+          </div>
+        </div>
+        <div class="border-t border-slate-800 px-6 py-4 font-mono text-xs text-mutedslate">
+          Category: Field Archive
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-800 bg-obsidian py-10">
+    <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-4 text-center sm:flex-row sm:px-6 sm:text-left lg:px-8">
+      <div>
+        <p class="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-white">LariumX Aerospace Inc.</p>
+        <p class="mt-1 font-mono text-[11px] text-mutedslate">Future Tech &amp; What Flies Next. &bull; Fort McMurray, Alberta, Canada</p>
+      </div>
+      <div class="flex flex-wrap justify-center gap-6 font-mono text-xs uppercase tracking-[0.16em] text-mutedslate">
+        <a href="index.html" class="hover:text-aeroblue">Home</a>
+        <a href="aurora-1.html" class="hover:text-aeroblue">Aurora-I</a>
+        <a href="news-and-products.html" class="hover:text-aeroblue">News &amp; Products</a>
+        <a href="financials.html" class="hover:text-aeroblue">Financials</a>
+        <a href="leadership.html" class="hover:text-aeroblue">Leadership</a>
+        <a href="investors.html" class="hover:text-aeroblue">Investors</a>
+        <a href="updates.html" class="hover:text-aeroblue">Updates</a>
+        <a href="events.html" class="hover:text-aeroblue">Showcase</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const btn = document.getElementById('mobileMenuBtn');
+    const nav = document.getElementById('mobileNav');
+    if (btn && nav) {
+      btn.addEventListener('click', () => {
+        const expanded = btn.getAttribute('aria-expanded') === 'true';
+        btn.setAttribute('aria-expanded', String(!expanded));
+        nav.classList.toggle('hidden');
+      });
+    }
+  </script>
+</body>
+</html>
