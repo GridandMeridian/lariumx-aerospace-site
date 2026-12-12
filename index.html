@@ -668,6 +668,7 @@ animateOrbits();
 
       const item = document.createElement('a');
       item.textContent = label;
+      if (/aerospace innovation/i.test(label)) return;
       item.href = href;
       item.addEventListener('click', () => {
         drawer.classList.remove('is-open');
