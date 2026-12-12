@@ -585,6 +585,107 @@ animateOrbits();
 }
 })();
 </script>
+  <!-- Mobile Navigation Fix -->
+<style>
+  #lx-mobile-btn {
+    display: none;
+    position: fixed;
+    top: 12px;
+    right: 14px;
+    z-index: 99999;
+    background: rgba(15, 23, 42, 0.92);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-size: 20px;
+    line-height: 1;
+    cursor: pointer;
+  }
+
+  #lx-mobile-drawer {
+    display: none;
+    position: fixed;
+    top: 56px;
+    right: 14px;
+    z-index: 99998;
+    min-width: 190px;
+    background: rgba(15, 23, 42, 0.97);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 10px;
+    padding: 10px;
+    flex-direction: column;
+    gap: 6px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+  }
+
+  #lx-mobile-drawer.is-open {
+    display: flex;
+  }
+
+  #lx-mobile-drawer a {
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 16px;
+    padding: 10px 12px;
+    border-radius: 6px;
+    display: block;
+  }
+
+  #lx-mobile-drawer a:hover,
+  #lx-mobile-drawer a:active {
+    background: rgba(255, 255, 255, 0.12);
+  }
+
+  @media (max-width: 768px) {
+    #lx-mobile-btn {
+      display: block;
+    }
+  }
+</style>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const sourceLinks = document.querySelectorAll('header a, nav a');
+    if (!sourceLinks.length) return;
+
+    const btn = document.createElement('button');
+    btn.id = 'lx-mobile-btn';
+    btn.type = 'button';
+    btn.setAttribute('aria-label', 'Open navigation menu');
+    btn.setAttribute('aria-expanded', 'false');
+    btn.textContent = '☰';
+
+    const drawer = document.createElement('div');
+    drawer.id = 'lx-mobile-drawer';
+
+    const seen = new Set();
+    sourceLinks.forEach((link) => {
+      const label = link.textContent.trim();
+      const href = link.getAttribute('href');
+      if (!label || !href || seen.has(label + href)) return;
+      seen.add(label + href);
+
+      const item = document.createElement('a');
+      item.textContent = label;
+      item.href = href;
+      item.addEventListener('click', () => {
+        drawer.classList.remove('is-open');
+        btn.setAttribute('aria-expanded', 'false');
+      });
+      drawer.appendChild(item);
+    });
+
+    if (!drawer.children.length) return;
+
+    btn.addEventListener('click', () => {
+      const open = drawer.classList.toggle('is-open');
+      btn.setAttribute('aria-expanded', String(open));
+    });
+
+    document.body.appendChild(btn);
+    document.body.appendChild(drawer);
+  });
+</script>
 </body>
 </html>
-```
