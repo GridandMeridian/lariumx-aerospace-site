@@ -1,153 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>LariumX Aerospace Inc. | Our Mission</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+--bg-primary: #0b111b;
+--bg-card: rgba(17, 26, 42, 0.72);
+--border-subtle: rgba(148, 163, 184, 0.16);
+--border-cyan: rgba(25, 212, 248, 0.35);
+--cyan: #19d4f8;
+--text-main: #f1f5f9;
+--text-muted: #94a3b8;
+--text-dim: #64748b;
+}
+
+        {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        }
+
+body {
+background: radial-gradient(circle at 75% 18%, #16243b 0%, #0b111b 52%, #080d15 100%);
+color: var(--text-main);
+font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+line-height: 1.65;
+min-height: 100vh;
+display: flex;
+flex-direction: column;
+}
+.container {
+max-width: 1120px;
+margin: 0 auto;
+padding: 0 28px;
+width: 100%;
+}
+/* HEADER & NAVIGATION /
+header {
+padding: 26px 0;
+border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+}
+.nav-wrap {
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 20px;
+flex-wrap: wrap;
+}
+.brand {
+text-decoration: none;
+display: flex;
+flex-direction: column;
+gap: 4px;
+}
+.brand-wordmark {
+font-family: 'Space Grotesk', sans-serif;
+font-size: 1.75rem;
+font-weight: 700;
+letter-spacing: 0.22em;
+color: #e2e8f0;
+display: flex;
+align-items: center;
+line-height: 1;
+}
+.brand-wordmark .chevron-a {
+display: inline-flex;
+align-items: center;
+justify-content: center;
+margin: 0 6px 0 2px;
+}
+.brand-sub {
+font-size: 0.62rem;
+font-weight: 600;
+letter-spacing: 0.26em;
+color: var(--text-muted);
+text-transform: uppercase;
+}
+nav {
+display: flex;
+align-items: center;
+gap: 26px;
+flex-wrap: wrap;
+}
+nav a {
+color: var(--text-muted);
+text-decoration: none;
+font-size: 0.72rem;
+font-weight: 600;
+letter-spacing: 0.14em;
+text-transform: uppercase;
+transition: color 0.2s ease;
+}
+nav a:hover,
+nav a.active {
+color: var(--cyan);
+}
+/* MAIN CONTENT /
+main {
+flex: 1;
+}
+.mission-hero {
+padding: 80px 0 64px;
+border-bottom: 1px solid var(--border-subtle);
+}
+.pill-badge {
+display: inline-flex;
+align-items: center;
+gap: 9px;
+padding: 7px 16px;
+border-radius: 999px;
+background: rgba(25, 212, 248, 0.08);
+border: 1px solid var(--border-cyan);
+color: var(--cyan);
+font-size: 0.7rem;
+font-weight: 600;
+letter-spacing: 0.16em;
+text-transform: uppercase;
+margin-bottom: 24px;
+}
+.pill-badge .dot {
+width: 6px;
+height: 6px;
+border-radius: 50%;
+background: var(--cyan);
+box-shadow: 0 0 8px var(--cyan);
+}
+h1 {
+font-family: 'Space Grotesk', sans-serif;
+font-size: clamp(2.5rem, 5vw, 4rem);
+font-weight: 700;
+line-height: 1.08;
+letter-spacing: -0.02em;
+color: #ffffff;
+max-width: 820px;
+margin-bottom: 24px;
+}
+h1 span {
+color: var(--cyan);
+}
+.lead-statement {
+font-size: 1.15rem;
+color: #cbd5e1;
+max-width: 740px;
+line-height: 1.75;
+}
+/* MISSION STATEMENT & DOMAINS /
+.mission-body {
+padding: 64px 0;
+}
+.statement-card {
+background: var(--bg-card);
+border: 1px solid var(--border-subtle);
+border-left: 3px solid var(--cyan);
+border-radius: 10px;
+padding: 40px;
+margin-bottom: 44px;
+}
+.eyebrow {
+display: block;
+font-size: 0.7rem;
+font-weight: 700;
+letter-spacing: 0.16em;
+color: var(--cyan);
+text-transform: uppercase;
+margin-bottom: 12px;
+}
+.statement-card h2 {
+font-family: 'Space Grotesk', sans-serif;
+font-size: 1.8rem;
+font-weight: 700;
+color: #ffffff;
+margin-bottom: 16px;
+}
+.statement-card p {
+color: #cbd5e1;
+font-size: 1.02rem;
+max-width: 860px;
+margin-bottom: 16px;
+}
+.statement-card p:last-child {
+margin-bottom: 0;
+}
+/* 3 CLEAN HORIZON CARDS /
+.horizons-grid {
+display: grid;
+grid-template-columns: repeat(3, 1fr);
+gap: 24px;
+}
+.horizon-card {
+background: var(--bg-card);
+border: 1px solid var(--border-subtle);
+border-radius: 10px;
+padding: 30px;
+transition: border-color 0.2s ease, transform 0.2s ease;
+}
+.horizon-card:hover {
+border-color: var(--border-cyan);
+transform: translateY(-2px);
+}
+.horizon-card h3 {
+font-family: 'Space Grotesk', sans-serif;
+font-size: 1.2rem;
+font-weight: 700;
+color: #ffffff;
+margin-bottom: 10px;
+}
+.horizon-card p {
+color: var(--text-muted);
+font-size: 0.94rem;
+line-height: 1.65;
+}
+/* FOOTER /
+footer {
+border-top: 1px solid var(--border-subtle);
+padding: 28px 0 36px;
+color: var(--text-dim);
+font-size: 0.78rem;
+}
+.footer-wrap {
+display: flex;
+justify-content: space-between;
+align-items: center;
+flex-wrap: wrap;
+gap: 12px;
+}
+@media (max-width: 860px) {
+.horizons-grid {
+grid-template-columns: 1fr;
+}
+.statement-card {
+padding: 28px;
+}
+}
+</style>
+</head>
+<body>
+<!-- TOP HEADER & LOGO -->
+<header>
+<div class="container nav-wrap">
+<a href="index.html" class="brand">
+<div class="brand-wordmark">
+L<span class="chevron-a">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M12 2L22 21H17.2L12 10.8L6.8 21H2L12 2Z" fill="#19d4f8"/>
+</svg>
+</span>RIUM X
+</div>
+<span class="brand-sub">LARIUMX AEROSPACE INNOVATION</span>
+</a>
+<nav>
+<a href="index.html">Home</a>
+<a href="mission.html" class="active">Mission</a>
+<a href="aurora.html">Aurora-I</a>
+<a href="leadership.html">Leadership</a>
+<a href="events.html">Showcase</a>
+</nav>
+</div>
+</header>
 <main>
-
-  <!-- HERO SECTION -->
-
-  <section class="hero-section">
-
-    <div class="container">
-
-      <div class="pill-badge">
-
-        <span class="dot"></span> OUR MISSION &amp; VISION
-
-      </div>
-
-      <h1>Advancing the <span class="cyan-accent">Possible</span></h1>
-
-      <p class="hero-subtitle">
-
-        LariumX Aerospace Inc. is an aerospace engineering company founded in Alberta, Canada, dedicated to building resilient, high-reliability technologies across Earth, air, sky, and orbit—laying the groundwork today for safer terrestrial and atmospheric operations while expanding human capability toward orbital frontiers.
-
-      </p>
-
-      <div class="hero-buttons">
-
-        <a href="#pillars" class="btn-primary">OUR PRINCIPLES</a>
-
-        <a href="technology.html" class="btn-secondary">EXPLORE TECHNOLOGY</a>
-
-      </div>
-
-    </div>
-
-  </section>
-
-  <!-- CORE MANDATE -->
-
-  <section class="mandate-section">
-
-    <div class="container">
-
-      <span class="eyebrow">WHY WE BUILD</span>
-
-      <h2>Starting With the Hardest Problems. Built for Every Altitude.</h2>
-
-      <p>
-
-        Every major leap in aerospace starts with foundational engineering. LariumX Aerospace is being built from the ground up to tackle high-consequence challenges across land, airspace, upper atmosphere, and orbit—designing deterministic systems capable of operating where conventional infrastructure falls short, with a clear long-term vision to elevate human capability and protect what matters most.
-
-      </p>
-
-    </div>
-
-  </section>
-
-  <!-- FOUR PILLARS -->
-
-  <section id="pillars" class="pillars-section">
-
-    <div class="container">
-
-      <div class="grid-2x2">
-
-        <div class="card">
-
-          <span class="card-num">01 // FOUNDATIONAL ENGINEERING</span>
-
-          <h3>Built for Extreme Conditions</h3>
-
-          <p>We focus on deterministic reliability in harsh, high-latitude, and signal-degraded environments—engineering systems designed to perform across ground and airspace when standard commercial solutions lose accuracy.</p>
-
-        </div>
-
-        <div class="card">
-
-          <span class="card-num">02 // DUAL-USE READINESS</span>
-
-          <h3>Commercial &amp; Institutional Standards</h3>
-
-          <p>Developing aerospace architectures in Canada engineered to meet the rigorous safety, security, and reliability benchmarks required across aviation, critical infrastructure, and future institutional partnerships.</p>
-
-        </div>
-
-        <div class="card">
-
-          <span class="card-num">03 // EARTH, AIR, SKY &amp; ORBIT</span>
-
-          <h3>A Full-Spectrum Aerospace Trajectory</h3>
-
-          <p>Our roadmap begins with solving critical terrestrial and atmospheric challenges today, while building the engineering foundation required for high-altitude flight and next-generation orbital systems tomorrow.</p>
-
-        </div>
-
-        <div class="card">
-
-          <span class="card-num">04 // PURPOSE BEYOND HARDWARE</span>
-
-          <h3>Advancing Humanity</h3>
-
-          <p>Innovation only matters if it improves lives. From safer operations in remote northern corridors and contested airspace to sustainable long-term orbital access, everything we build is driven by positive human impact.</p>
-
-        </div>
-
-      </div>
-
-    </div>
-
-  </section>
-
-  <!-- THREE-COLUMN TRAJECTORY -->
-
-  <section class="horizons-section">
-
-    <div class="container">
-
-      <div class="grid-3">
-
-        <div class="horizon-item">
-
-          <span class="eyebrow">01 • CURRENT FOCUS</span>
-
-          <h4>Earth &amp; Airspace R&amp;D</h4>
-
-          <p>Designing, testing, and validating foundational terrestrial and atmospheric systems in Alberta, Canada.</p>
-
-        </div>
-
-        <div class="horizon-item">
-
-          <span class="eyebrow">02 • INDUSTRIAL GROWTH</span>
-
-          <h4>High-Altitude &amp; Dual-Use Scale</h4>
-
-          <p>Expanding engineering capabilities for commercial aviation, remote infrastructure, and institutional readiness across the sky.</p>
-
-        </div>
-
-        <div class="horizon-item">
-
-          <span class="eyebrow">03 • LONG-TERM HORIZON</span>
-
-          <h4>Earth, Sky &amp; Orbit</h4>
-
-          <p>Extending LariumX engineering from atmospheric flight into sustainable orbital frontiers.</p>
-
-        </div>
-
-      </div>
-
-    </div>
-
-  </section>
-
+<!-- HERO -->
+<section class="mission-hero">
+<div class="container">
+<div class="pill-badge">
+<span class="dot"></span> OUR MISSION
+</div>
+<h1>Advancing the <span>Possible.</span></h1>
+<p class="lead-statement">
+LariumX Aerospace Inc. exists to pioneer resilient, forward-looking aerospace innovations—engineered to perform across Earth, sky, and polar frontiers today, while building the foundation to reach orbit and beyond tomorrow.
+</p>
+</div>
+</section>
+<!-- CORE MISSION STATEMENT & DOMAINS -->
+<section class="mission-body">
+<div class="container">
+<div class="statement-card">
+<span class="eyebrow">WHY WE BUILD</span>
+<h2>Engineering Without Limits—From Earth to the Furthest Horizons</h2>
+<p>
+True progress happens when we design for the environments where conventional technology struggles most. Founded in Alberta, Canada, LariumX Aerospace is dedicated to creating dependable systems built for high-latitude extremes, contested skies, and demanding real-world operations.
+</p>
+<p>
+Our vision is long-term and deliberate: start by solving critical challenges across atmospheric flight and polar regions, and steadily expand human capability toward orbital space and new frontiers beyond—always guided by safety, resilience, and meaningful benefit to humanity.
+</p>
+</div>
+<div class="horizons-grid">
+<div class="horizon-card">
+<span class="eyebrow">01 // EARTH &amp; SKY</span>
+<h3>Resilient Atmospheric Flight</h3>
+<p>
+Creating dependable aerospace technologies engineered to operate safely and accurately across complex terrain, severe weather, and challenging airspace.
+</p>
+</div>
+<div class="horizon-card">
+<span class="eyebrow">02 // POLAR FRONTIERS</span>
+<h3>Built for the High North</h3>
+<p>
+Born in northern Canada, our engineering embraces extreme cold, vast distances, and harsh high-latitude conditions where reliability matters most.
+</p>
+</div>
+<div class="horizon-card">
+<span class="eyebrow">03 // ORBIT &amp; BEYOND</span>
+<h3>Expanding Human Reach</h3>
+<p>
+Laying the foundational groundwork today for next-generation orbital capabilities and bold future horizons that elevate humanity.
+</p>
+</div>
+</div>
+</div>
+</section>
 </main>
+<footer>
+<div class="container footer-wrap">
+<span>&copy; 2026 LariumX Aerospace Inc. All Rights Reserved.</span>
+<span>Alberta, Canada</span>
+</div>
+</footer>
+</body>
+</html>
