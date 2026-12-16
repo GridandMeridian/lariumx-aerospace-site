@@ -3,18 +3,23 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>LariumX Aerospace Inc. | Our Mission</title>
+<title>LariumX Aerospace Inc. | Mission &amp; Vision</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 :root {
---bg-primary: #0b111b;
---bg-card: rgba(17, 26, 42, 0.72);
---border-subtle: rgba(148, 163, 184, 0.16);
---border-cyan: rgba(25, 212, 248, 0.35);
---cyan: #19d4f8;
---text-main: #f1f5f9;
+--bg-top: #0b1320;
+--bg-mid: #101b2d;
+--bg-bottom: #09101b;
+--card-bg: rgba(18, 28, 46, 0.65);
+--card-inner: rgba(12, 20, 34, 0.82);
+--border-line: rgba(148, 163, 184, 0.16);
+--border-bright: rgba(56, 189, 248, 0.35);
+--cyan: #22d3ee;
+--cyan-btn: #18c8e8;
+--text-white: #f8fafc;
+--text-body: #cbd5e1;
 --text-muted: #94a3b8;
 --text-dim: #64748b;
 }
@@ -26,70 +31,72 @@
         }
 
 body {
-background: radial-gradient(circle at 75% 18%, #16243b 0%, #0b111b 52%, #080d15 100%);
-color: var(--text-main);
+background:
+radial-gradient(ellipse at 68% 15%, rgba(30, 58, 95, 0.42) 0%, transparent 55%),
+linear-gradient(180deg, #0b1320 0%, #0f1929 48%, #09101b 100%);
+color: var(--text-white);
 font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-line-height: 1.65;
+line-height: 1.6;
 min-height: 100vh;
-display: flex;
-flex-direction: column;
 }
 .container {
-max-width: 1120px;
+max-width: 1180px;
 margin: 0 auto;
-padding: 0 28px;
-width: 100%;
+padding: 0 36px;
 }
-/* HEADER & NAVIGATION /
+/* TOP HEADER — EXACT MATCH TO EVENTS.HTML /
 header {
-padding: 26px 0;
-border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+padding: 28px 0 22px;
+border-bottom: 1px solid rgba(255, 255, 255, 0.06);
 }
-.nav-wrap {
+.header-inner {
 display: flex;
-align-items: center;
 justify-content: space-between;
-gap: 20px;
+align-items: flex-end;
+gap: 24px;
 flex-wrap: wrap;
 }
-.brand {
+.logo-lockup {
 text-decoration: none;
-display: flex;
+display: inline-flex;
 flex-direction: column;
-gap: 4px;
 }
-.brand-wordmark {
+.logo-main {
 font-family: 'Space Grotesk', sans-serif;
-font-size: 1.75rem;
+font-size: 1.72rem;
 font-weight: 700;
-letter-spacing: 0.22em;
+letter-spacing: 0.24em;
 color: #e2e8f0;
 display: flex;
 align-items: center;
 line-height: 1;
 }
-.brand-wordmark .chevron-a {
+.logo-a {
 display: inline-flex;
 align-items: center;
 justify-content: center;
-margin: 0 6px 0 2px;
+margin: 0 7px 0 1px;
 }
-.brand-sub {
-font-size: 0.62rem;
+.logo-sub {
+font-family: 'Space Grotesk', sans-serif;
+font-size: 0.6rem;
 font-weight: 600;
-letter-spacing: 0.26em;
-color: var(--text-muted);
+letter-spacing: 0.25em;
+color: #94a3b8;
 text-transform: uppercase;
+margin-top: 6px;
 }
 nav {
 display: flex;
 align-items: center;
 gap: 26px;
+padding-bottom: 2px;
 flex-wrap: wrap;
 }
 nav a {
-color: var(--text-muted);
+color: #94a3b8;
 text-decoration: none;
+font-family: 'Space Grotesk', sans-serif;
 font-size: 0.72rem;
 font-weight: 600;
 letter-spacing: 0.14em;
@@ -100,158 +107,353 @@ nav a:hover,
 nav a.active {
 color: var(--cyan);
 }
-/* MAIN CONTENT /
-main {
-flex: 1;
+/* HERO SECTION — 2-COLUMN LAYOUT MATCHING EVENTS.HTML /
+.hero {
+padding: 64px 0 60px;
+border-bottom: 1px solid var(--border-line);
 }
-.mission-hero {
-padding: 80px 0 64px;
-border-bottom: 1px solid var(--border-subtle);
+.hero-grid {
+display: grid;
+grid-template-columns: 1.35fr 0.95fr;
+gap: 48px;
+align-items: center;
 }
 .pill-badge {
 display: inline-flex;
 align-items: center;
-gap: 9px;
-padding: 7px 16px;
+gap: 8px;
+padding: 6px 15px;
 border-radius: 999px;
-background: rgba(25, 212, 248, 0.08);
-border: 1px solid var(--border-cyan);
+background: rgba(34, 211, 238, 0.08);
+border: 1px solid rgba(34, 211, 238, 0.35);
 color: var(--cyan);
-font-size: 0.7rem;
+font-family: 'Space Grotesk', sans-serif;
+font-size: 0.66rem;
 font-weight: 600;
 letter-spacing: 0.16em;
 text-transform: uppercase;
-margin-bottom: 24px;
+margin-bottom: 22px;
 }
-.pill-badge .dot {
-width: 6px;
-height: 6px;
+.pill-badge::before {
+content: "";
+width: 5px;
+height: 5px;
 border-radius: 50%;
 background: var(--cyan);
 box-shadow: 0 0 8px var(--cyan);
 }
 h1 {
 font-family: 'Space Grotesk', sans-serif;
-font-size: clamp(2.5rem, 5vw, 4rem);
+font-size: clamp(2.4rem, 4.4vw, 3.5rem);
 font-weight: 700;
 line-height: 1.08;
 letter-spacing: -0.02em;
 color: #ffffff;
-max-width: 820px;
-margin-bottom: 24px;
+margin-bottom: 18px;
 }
 h1 span {
 color: var(--cyan);
 }
-.lead-statement {
-font-size: 1.15rem;
-color: #cbd5e1;
-max-width: 740px;
-line-height: 1.75;
+.hero-lead {
+color: var(--text-body);
+font-size: 1.02rem;
+line-height: 1.65;
+max-width: 580px;
+margin-bottom: 30px;
 }
-/* MISSION STATEMENT & DOMAINS /
-.mission-body {
-padding: 64px 0;
+.btn-row {
+display: flex;
+gap: 14px;
+flex-wrap: wrap;
 }
-.statement-card {
-background: var(--bg-card);
-border: 1px solid var(--border-subtle);
-border-left: 3px solid var(--cyan);
-border-radius: 10px;
-padding: 40px;
-margin-bottom: 44px;
-}
-.eyebrow {
-display: block;
+.btn-cyan {
+background: var(--cyan-btn);
+color: #05101c;
+text-decoration: none;
+font-family: 'Space Grotesk', sans-serif;
 font-size: 0.7rem;
+font-weight: 700;
+letter-spacing: 0.14em;
+text-transform: uppercase;
+padding: 13px 22px;
+border-radius: 5px;
+transition: filter 0.2s ease, transform 0.15s ease;
+}
+.btn-cyan:hover {
+filter: brightness(1.08);
+transform: translateY(-1px);
+}
+.btn-outline {
+background: rgba(15, 25, 42, 0.7);
+color: #e2e8f0;
+text-decoration: none;
+font-family: 'Space Grotesk', sans-serif;
+font-size: 0.7rem;
+font-weight: 600;
+letter-spacing: 0.14em;
+text-transform: uppercase;
+padding: 13px 22px;
+border-radius: 5px;
+border: 1px solid var(--border-line);
+transition: border-color 0.2s ease, color 0.2s ease;
+}
+.btn-outline:hover {
+border-color: var(--cyan);
+color: var(--cyan);
+}
+/* RIGHT TELEMETRY CARD — MATCHES "ACTIVE PROGRAM" BOX /
+.program-box {
+background: var(--card-bg);
+border: 1px solid var(--border-line);
+border-radius: 10px;
+padding: 22px 24px;
+backdrop-filter: blur(8px);
+}
+.program-top {
+display: flex;
+align-items: center;
+gap: 14px;
+padding-bottom: 16px;
+border-bottom: 1px solid var(--border-line);
+margin-bottom: 14px;
+}
+.program-badge {
+width: 38px;
+height: 38px;
+border-radius: 7px;
+background: rgba(34, 211, 238, 0.08);
+border: 1px solid rgba(34, 211, 238, 0.3);
+display: flex;
+align-items: center;
+justify-content: center;
+font-family: 'Space Grotesk', sans-serif;
+font-size: 0.75rem;
+font-weight: 700;
+color: var(--cyan);
+letter-spacing: 0.06em;
+}
+.program-label {
+font-family: 'Space Grotesk', sans-serif;
+font-size: 0.62rem;
+font-weight: 700;
+letter-spacing: 0.15em;
+color: var(--cyan);
+text-transform: uppercase;
+}
+.program-name {
+font-family: 'Space Grotesk', sans-serif;
+font-size: 1rem;
+font-weight: 700;
+color: #ffffff;
+}
+.meta-table {
+display: flex;
+flex-direction: column;
+gap: 9px;
+font-size: 0.76rem;
+}
+.meta-row {
+display: flex;
+justify-content: space-between;
+align-items: baseline;
+gap: 16px;
+}
+.meta-key {
+font-family: 'Space Grotesk', sans-serif;
+font-size: 0.62rem;
+font-weight: 700;
+letter-spacing: 0.12em;
+color: var(--text-dim);
+text-transform: uppercase;
+white-space: nowrap;
+}
+.meta-val {
+color: #e2e8f0;
+font-weight: 500;
+text-align: right;
+}
+/* LOWER SECTION — MATCHES "FEATURED RELEASE" LAYOUT /
+.mission-section {
+padding: 46px 0 72px;
+}
+.bar-top {
+display: flex;
+justify-content: space-between;
+align-items: center;
+margin-bottom: 20px;
+}
+.bar-kicker {
+font-family: 'Space Grotesk', sans-serif;
+font-size: 0.68rem;
 font-weight: 700;
 letter-spacing: 0.16em;
 color: var(--cyan);
 text-transform: uppercase;
-margin-bottom: 12px;
 }
-.statement-card h2 {
+.bar-date {
 font-family: 'Space Grotesk', sans-serif;
-font-size: 1.8rem;
-font-weight: 700;
-color: #ffffff;
-margin-bottom: 16px;
+font-size: 0.64rem;
+font-weight: 600;
+letter-spacing: 0.14em;
+color: var(--text-dim);
+text-transform: uppercase;
 }
-.statement-card p {
-color: #cbd5e1;
-font-size: 1.02rem;
-max-width: 860px;
-margin-bottom: 16px;
-}
-.statement-card p:last-child {
-margin-bottom: 0;
-}
-/* 3 CLEAN HORIZON CARDS /
-.horizons-grid {
+/* MAIN FEATURE PANEL (2-COLUMN SPLIT LIKE EVENTS.HTML) /
+.feature-frame {
+background: var(--card-bg);
+border: 1px solid var(--border-line);
+border-radius: 12px;
+padding: 28px;
 display: grid;
-grid-template-columns: repeat(3, 1fr);
-gap: 24px;
+grid-template-columns: 1fr 1.25fr;
+gap: 32px;
+align-items: stretch;
 }
-.horizon-card {
-background: var(--bg-card);
-border: 1px solid var(--border-subtle);
-border-radius: 10px;
-padding: 30px;
-transition: border-color 0.2s ease, transform 0.2s ease;
+.domain-stack {
+background: var(--card-inner);
+border: 1px solid var(--border-line);
+border-radius: 9px;
+padding: 22px;
+display: flex;
+flex-direction: column;
+justify-content: space-between;
+gap: 16px;
 }
-.horizon-card:hover {
-border-color: var(--border-cyan);
-transform: translateY(-2px);
+.domain-header {
+display: flex;
+justify-content: space-between;
+align-items: center;
 }
-.horizon-card h3 {
+.mini-pill {
 font-family: 'Space Grotesk', sans-serif;
-font-size: 1.2rem;
+font-size: 0.6rem;
 font-weight: 700;
+letter-spacing: 0.14em;
+color: var(--cyan);
+border: 1px solid rgba(34, 211, 238, 0.35);
+background: rgba(34, 211, 238, 0.08);
+padding: 4px 10px;
+border-radius: 4px;
+text-transform: uppercase;
+}
+.code-tag {
+font-family: 'Space Grotesk', sans-serif;
+font-size: 0.62rem;
+font-weight: 600;
+letter-spacing: 0.14em;
+color: var(--text-muted);
+}
+.domain-item {
+padding: 12px 14px;
+border-radius: 6px;
+background: rgba(18, 28, 46, 0.6);
+border: 1px solid rgba(148, 163, 184, 0.12);
+}
+.domain-item strong {
+display: block;
+font-family: 'Space Grotesk', sans-serif;
+font-size: 0.85rem;
 color: #ffffff;
+margin-bottom: 3px;
+}
+.domain-item span {
+display: block;
+font-size: 0.8rem;
+color: var(--text-muted);
+line-height: 1.45;
+}
+.statement-side {
+display: flex;
+flex-direction: column;
+justify-content: space-between;
+padding: 6px 4px;
+}
+.statement-date {
+font-family: 'Space Grotesk', sans-serif;
+font-size: 0.65rem;
+font-weight: 700;
+letter-spacing: 0.15em;
+color: var(--cyan);
+text-transform: uppercase;
 margin-bottom: 10px;
 }
-.horizon-card p {
-color: var(--text-muted);
-font-size: 0.94rem;
+.statement-side h2 {
+font-family: 'Space Grotesk', sans-serif;
+font-size: 1.45rem;
+font-weight: 700;
+line-height: 1.25;
+color: #ffffff;
+margin-bottom: 14px;
+}
+.statement-side p {
+color: var(--text-body);
+font-size: 0.92rem;
 line-height: 1.65;
+margin-bottom: 14px;
+}
+.sub-boxes {
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 14px;
+margin-top: 12px;
+}
+.sub-box {
+background: var(--card-inner);
+border: 1px solid var(--border-line);
+border-radius: 7px;
+padding: 13px 15px;
+}
+.sub-box .sub-label {
+display: block;
+font-family: 'Space Grotesk', sans-serif;
+font-size: 0.6rem;
+font-weight: 700;
+letter-spacing: 0.14em;
+color: var(--cyan);
+text-transform: uppercase;
+margin-bottom: 4px;
+}
+.sub-box .sub-text {
+font-size: 0.8rem;
+color: #e2e8f0;
+font-weight: 500;
 }
 /* FOOTER /
 footer {
-border-top: 1px solid var(--border-subtle);
-padding: 28px 0 36px;
+border-top: 1px solid var(--border-line);
+padding: 24px 0 36px;
 color: var(--text-dim);
-font-size: 0.78rem;
+font-size: 0.75rem;
 }
-.footer-wrap {
+.footer-inner {
 display: flex;
 justify-content: space-between;
 align-items: center;
 flex-wrap: wrap;
 gap: 12px;
 }
-@media (max-width: 860px) {
-.horizons-grid {
+@media (max-width: 900px) {
+.hero-grid,
+.feature-frame,
+.sub-boxes {
 grid-template-columns: 1fr;
-}
-.statement-card {
-padding: 28px;
 }
 }
 </style>
 </head>
 <body>
-<!-- TOP HEADER & LOGO -->
+<!-- TOP HEADER WITH EXACT LARIUM X AEROSPACE INNOVATION LOCKUP -->
 <header>
-<div class="container nav-wrap">
-<a href="index.html" class="brand">
-<div class="brand-wordmark">
-L<span class="chevron-a">
-<svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-<path d="M12 2L22 21H17.2L12 10.8L6.8 21H2L12 2Z" fill="#19d4f8"/>
+<div class="container header-inner">
+<a href="index.html" class="logo-lockup">
+<div class="logo-main">
+L<span class="logo-a">
+<svg width="21" height="21" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M12 2L22.5 21.5H17.3L12 11.2L6.7 21.5H1.5L12 2Z" fill="#22d3ee"/>
 </svg>
 </span>RIUM X
 </div>
-<span class="brand-sub">LARIUMX AEROSPACE INNOVATION</span>
+<span class="logo-sub">LARIUMX AEROSPACE INNOVATION</span>
 </a>
 <nav>
 <a href="index.html">Home</a>
@@ -263,59 +465,102 @@ L<span class="chevron-a">
 </div>
 </header>
 <main>
-<!-- HERO -->
-<section class="mission-hero">
-<div class="container">
-<div class="pill-badge">
-<span class="dot"></span> OUR MISSION
-</div>
-<h1>Advancing the <span>Possible.</span></h1>
-<p class="lead-statement">
-LariumX Aerospace Inc. exists to pioneer resilient, forward-looking aerospace innovations—engineered to perform across Earth, sky, and polar frontiers today, while building the foundation to reach orbit and beyond tomorrow.
+<!-- HERO SECTION -->
+<section class="hero">
+<div class="container hero-grid">
+<div>
+<div class="pill-badge">CORPORATE MISSION &amp; LONG-TERM VISION</div>
+<h1>Sky to Polar. <span>And Beyond.</span></h1>
+<p class="hero-lead">
+LariumX Aerospace Inc. is building resilient aerospace innovations engineered in Canada for atmospheric flight, high-latitude polar corridors, and the future frontier of orbit and beyond.
 </p>
+<div class="btn-row">
+<a href="#mission-statement" class="btn-cyan">OUR MANDATE</a>
+<a href="events.html" class="btn-outline">INDUSTRY &amp; EVENTS</a>
+</div>
+</div>
+<!-- RIGHT STATUS CARD -->
+<aside class="program-box">
+<div class="program-top">
+<div class="program-badge">LX</div>
+<div>
+<div class="program-label">FOUNDATIONAL MANDATE</div>
+<div class="program-name">LariumX Aerospace Inc.</div>
+</div>
+</div>
+<div class="meta-table">
+<div class="meta-row">
+<span class="meta-key">OPERATIONAL HORIZON</span>
+<span class="meta-val">Sky, Polar &amp; Beyond</span>
+</div>
+<div class="meta-row">
+<span class="meta-key">CORE FOCUS</span>
+<span class="meta-val">Resilient Aerospace R&amp;D</span>
+</div>
+<div class="meta-row">
+<span class="meta-key">HEADQUARTERS</span>
+<span class="meta-val">Alberta, Canada</span>
+</div>
+</div>
+</aside>
 </div>
 </section>
-<!-- CORE MISSION STATEMENT & DOMAINS -->
-<section class="mission-body">
+<!-- MISSION STATEMENT & HORIZONS -->
+<section id="mission-statement" class="mission-section">
 <div class="container">
-<div class="statement-card">
-<span class="eyebrow">WHY WE BUILD</span>
-<h2>Engineering Without Limits—From Earth to the Furthest Horizons</h2>
+<div class="bar-top">
+<span class="bar-kicker">MISSION STATEMENT</span>
+<span class="bar-date">ADVANCING THE POSSIBLE</span>
+</div>
+<div class="feature-frame">
+<!-- LEFT COLUMN: 3 HORIZONS -->
+<div class="domain-stack">
+<div class="domain-header">
+<span class="mini-pill">TRAJECTORY</span>
+<span class="code-tag">LARIUMX // VISION</span>
+</div>
+<div class="domain-item">
+<strong>01. Earth &amp; Atmospheric Sky</strong>
+<span>Engineering dependable systems built to perform in demanding airspace and complex real-world environments.</span>
+</div>
+<div class="domain-item">
+<strong>02. Polar &amp; High-Latitude Frontiers</strong>
+<span>Born in northern Canada, designed for extreme cold, vast distances, and regions where conventional infrastructure falls short.</span>
+</div>
+<div class="domain-item">
+<strong>03. Orbit &amp; Beyond</strong>
+<span>Laying the foundational engineering groundwork today to expand human capability into orbit and future aerospace frontiers.</span>
+</div>
+</div>
+<!-- RIGHT COLUMN: WRITTEN MISSION STATEMENT -->
+<div class="statement-side">
+<div>
+<div class="statement-date">WHY WE BUILD •</div>
+<h2>Creating Resilient Innovations for Extreme Environments and Future Frontiers</h2>
 <p>
-True progress happens when we design for the environments where conventional technology struggles most. Founded in Alberta, Canada, LariumX Aerospace is dedicated to creating dependable systems built for high-latitude extremes, contested skies, and demanding real-world operations.
+Every lasting breakthrough in aerospace starts with solving hard engineering problems from the ground up. LariumX Aerospace Inc. was founded in Alberta, Canada with a clear purpose: to pioneer dependable technologies that operate where reliability is non-negotiable.
 </p>
 <p>
-Our vision is long-term and deliberate: start by solving critical challenges across atmospheric flight and polar regions, and steadily expand human capability toward orbital space and new frontiers beyond—always guided by safety, resilience, and meaningful benefit to humanity.
+Our roadmap moves deliberately from atmospheric flight and harsh polar regions toward orbital space and beyond—focused on elevating human capability, protecting critical operations, and advancing what is possible.
 </p>
 </div>
-<div class="horizons-grid">
-<div class="horizon-card">
-<span class="eyebrow">01 // EARTH &amp; SKY</span>
-<h3>Resilient Atmospheric Flight</h3>
-<p>
-Creating dependable aerospace technologies engineered to operate safely and accurately across complex terrain, severe weather, and challenging airspace.
-</p>
+<div class="sub-boxes">
+<div class="sub-box">
+<span class="sub-label">ENGINEERING PRINCIPLE</span>
+<span class="sub-text">Deterministic Reliability in Harsh Conditions</span>
 </div>
-<div class="horizon-card">
-<span class="eyebrow">02 // POLAR FRONTIERS</span>
-<h3>Built for the High North</h3>
-<p>
-Born in northern Canada, our engineering embraces extreme cold, vast distances, and harsh high-latitude conditions where reliability matters most.
-</p>
+<div class="sub-box">
+<span class="sub-label">GUIDING PURPOSE</span>
+<span class="sub-text">Advancing Humanity Across New Frontiers</span>
 </div>
-<div class="horizon-card">
-<span class="eyebrow">03 // ORBIT &amp; BEYOND</span>
-<h3>Expanding Human Reach</h3>
-<p>
-Laying the foundational groundwork today for next-generation orbital capabilities and bold future horizons that elevate humanity.
-</p>
+</div>
 </div>
 </div>
 </div>
 </section>
 </main>
 <footer>
-<div class="container footer-wrap">
+<div class="container footer-inner">
 <span>&copy; 2026 LariumX Aerospace Inc. All Rights Reserved.</span>
 <span>Alberta, Canada</span>
 </div>
